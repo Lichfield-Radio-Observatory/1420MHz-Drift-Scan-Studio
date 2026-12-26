@@ -1,0 +1,114 @@
+1420MHz Drift Scan Studio
+(with Graph3D Plotter)
+============================================================
+
+Author: Andrew Thornett.
+Easy Radio Astronomy (ezRA): https://github.com/tedcline/ezRA
+The graphical interface (1420MHz_Drift_Scan_Studio_V8.6.grc,
+1420MHz_Drift_Scan_Studio_V8.6_small_blocks.grc and the Python written for them) was written by Andrew Thornett <contact@astronomy.me.uk>,
+developed with the assistance of Claude AI (Anthropic). It is taken from
+RadioScope V10.2, also by Andrew Thornett, and contains only the parts of
+RadioScope that belong to Easy Radio Astronomy: data capture (ezColGR-AMT and
+HydroCol) and processing (the ezRA programs).
+
+THE GRAPHICAL INTERFACE - GNU AGPL-3.0
+======================================
+Copyright (C) 2026 Andrew Thornett
+SPDX-License-Identifier: AGPL-3.0-only
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, version 3 (AGPL-3.0).
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+General Public License for more details. The full text is in LICENSE.txt
+and at https://www.gnu.org/licenses/agpl-3.0.txt
+
+Covered: the flowgraph and its layout, and the embedded Python written by
+Andrew Thornett: the start-up dialog, header and About tab (ezg_start), the
+receiver layer, receiver dialog and receiver bar (ezg_rx, ezg_rxsrc),
+the direct receiver drivers (ezg_direct: librtlsdr, libairspy and LimeSuite
+from RadioScope V9.5; SDRplay API, libhackrf, libairspyhf, libiio,
+libbladeRF and UHD from V2.3), the IF Average re-creation (ifavg), the
+ezRA programs launcher (ez_launcher), Graph3D Plotter 1.1 (g3d, from V1.7)
+and the ezRA -> Graph3D link (ezg_g3d, from V1.7), the Manuals window
+(ezg_manual_viewer / ezgui_manual_viewer, from V2.6), the small blocks
+version's blocks (ezgui_*, sdr_*, hydrocol_*, ezra_*, graph3d_*), the
+manuals and the READMEs.
+
+The Standalone version (folder 1420MHz_Drift_Scan_Studio_V8.6_Standalone)
+is also covered: its launcher, installers, check, Close_Other_SDR_Programs
+and offline-bundle scripts (with the self-contained ZIP maker, V2.6) (ezra_gui/*.py, *.bat, *.sh), and the grlite
+engine that runs the flowgraph without GNU Radio (ezra_gui/grlite). These
+are RadioScope V10.2 Standalone by Andrew Thornett, renamed for this
+program, with one change to grlite in V1.6 (it runs Python source blocks).
+
+EASY RADIO ASTRONOMY (ezRA) - GNU GPL-3.0-or-later
+==================================================
+- The ezRA programs embedded for the ezRA programs tab - ezCon, ezFix,
+  ezPlot, ezSky, ezGal, ezGLon, ezWhen and ezPlotly - come from the ezRA GitHub repository
+  (https://github.com/tedcline/ezRA) and are under the GNU General Public License version 3 or
+  (at your option) any later version, as stated in each program (their copyright notices are kept unchanged).
+- The ezCol data-file writer (ez_sink, ezRA_sink, from ezColGR) is
+  Copyright 2020 DSPIRA (WVURAIL, West Virginia University), with changes
+  from ezRA, GPL-3.0-or-later, as stated in the block.
+The full text of the GNU GPL version 3 is in COPYING-GPL-3.0.txt.
+
+GPL-3.0 section 13 allows these GPL-3.0 parts to be combined with the
+AGPL-3.0 graphical interface; each part keeps its own licence.
+
+Some ezRA parts were changed while they were part of RadioScope. Each
+change carries a dated note in the code ("RadioScope Vx.y") saying what
+was changed: the ezCol data-file writer (V3.0, V4.5, V5.4, V6.0, V6.1,
+V6.2, V7.8, V8.0, V8.1, V8.2, V8.5) and ezCon (V5.5). ezCon was changed
+again in 1420MHz Drift Scan Studio V7.9 (24 December 2026, dated note in
+the code): the list of times is thinned together with the spectra. In
+V8.1 (25 December 2026) only comments of ezCon were changed: the site in
+its example commands. The other ezRA programs are unchanged.
+
+V2.5: the ezCol data-file writer can add up its FFT vectors with a small
+precompiled x86-64 library (Windows x64 and Linux x86-64) built from
+ezra_fast_gui.c and the hand-written assembly ezra_kernels_x86_64.asm of
+the gr-ezra sink (its copyright notices are in its source;
+GPL-3.0-or-later). The library is carried inside the ezCol writer block
+(ez_sink; in the small blocks version the block ezra_fast_summing_x64) as base64, together with its full source (_FAST_C_SOURCE and
+_FAST_ASM_SOURCE in the same block). It uses no C runtime library.
+
+OTHER CREDITS
+=============
+- The films are made by LRO Film Maker V1.1 by Andrew Thornett, which is
+  part of this program. It uses NumPy (BSD licence) and Pillow (MIT-CMU
+  licence), the voices that belong to Windows, and FFmpeg (LGPL/GPL,
+  ffmpeg.org) if that is installed on the computer. FFmpeg is not
+  supplied with this program.
+- The IF Average display copies the look and processing of the IF
+  Average plugin for SDR# by Daniel M. Kaminski; its code is not used.
+- GNU Radio (GPL-3.0) is needed to run the flowgraph in the GNU Radio
+  version; the Standalone version does not use GNU Radio. The receiver
+  libraries and blocks the receiver layer uses when they are installed -
+  gr-osmosdr, gr-sdrplay3, gr-uhd, SoapySDR, pyrtlsdr, librtlsdr, libairspy,
+  LimeSuite, libhackrf, libairspyhf, libiio, libbladeRF, UHD and the SDRplay API - are by their own authors under their own
+  licences, and are not included. The Standalone installer downloads
+  Miniforge and Python packages from conda-forge and PyPI (each under its
+  own licence); an offline bundle made with Make_Offline_Bundle contains
+  them unchanged, with their licences and a notice of where their source
+  code is.
+
+WHAT THIS MEANS IN PRACTICE
+===========================
+- You may use the program for any purpose, free of charge, and study and
+  change it.
+- You may share original or changed copies, provided that they keep these
+  licences, the source (the .grc file, and for the Standalone version
+  its .py files) is included, the copyright lines
+  and this notice are kept, and changes are marked.
+- If you run a changed version that other people use over a network, you
+  must offer those users its source code.
+- There is no warranty.
+
+V2.9: the block drift_scan_studio is 1420MHz Drift Scan 3D Viewer V1.2 by Andrew Thornett,
+GNU GPL-3.0 (combined with the AGPL-3.0 interface under GPL-3.0 section 13). Its processing
+methods are credited to B. Alex Pettit Jr & Jamison Adcock (HLine3D project,
+https://github.com/AP-HLine-3D/HLine3D); it contains no HLine3D code.

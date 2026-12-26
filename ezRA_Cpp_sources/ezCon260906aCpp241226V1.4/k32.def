@@ -1,0 +1,19 @@
+LIBRARY kernel32.dll
+EXPORTS
+CloseHandle
+CreateDirectoryW
+CreateThread
+DeleteFileW
+FindClose
+FindFirstFileW
+FindNextFileW
+GetActiveProcessorCount
+GetCommandLineW
+GetFileAttributesW
+GetModuleFileNameW
+MultiByteToWideChar
+QueryPerformanceCounter
+QueryPerformanceFrequency
+SetConsoleOutputCP
+WaitForSingleObject
+WideCharToMultiByte

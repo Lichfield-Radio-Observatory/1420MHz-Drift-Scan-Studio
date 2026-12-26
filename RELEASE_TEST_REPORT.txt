@@ -1,0 +1,244 @@
+1420MHz Drift Scan Studio - release test V7.1 (audit F25, A09)
+main: 1420MHz_Drift_Scan_Studio_V8.6.grc
+small blocks: 1420MHz_Drift_Scan_Studio_V8.6_small_blocks.grc
+
+main          observing_tools 8703c15d96a7...  drift_scan_studio 37d39197d675...  VLF readers a9efd731995a...
+small blocks  observing_tools 8703c15d96a7...  drift_scan_studio 37d39197d675...  VLF readers 04f1b63cd568...
+
+1. Both editions give the same results
+  n_ifavg  identical in both editions: YES 
+  epochs   identical in both editions: YES 
+  corr     identical in both editions: YES 
+  vel      identical in both editions: YES 
+  raw      identical in both editions: YES 
+  mxb      identical in both editions: YES 
+  g3d      identical in both editions: YES 
+
+2. Against values that do not come from the program
+  LSRK correction (built-in method) against astropy: largest difference 0.020 km/s - PASS
+  IF Average time stamps: 60 files every 120 s from 20:00:30 UTC - PASS
+  injected line in the middle spectrum: -1.68 km/s LSRK; found at -1.06 km/s (channel 1.99 km/s) - PASS
+
+3. Faults found by the audit of V6.4 stay fixed
+  main          A01 IF Average files 10 kHz apart (1 kHz channels) are refused - PASS (refused)
+  main          A02 regridding makes no channels up outside the measured band - PASS ([nan, 10.0, 20.0, 30.0, nan])
+  main          A03 time stamps: ifAvgEzCol 24-hour UTC; SDR# 12 AM = just after midnight - PASS (ifAvgEzCol True; SDR# 12:00:30 AM -> 2025-03-12 00:00:30+00:00)
+  main          A04 a blank VLF cell stays under its own station - PASS ([[1.0, 2.0], [nan, 3.0]])
+  main          A08 a time-series CSV with a heading line is recognised - PASS (timeseries)
+  main          A13 the ezCol channel centres (# freqBinCentres) are used - PASS (1421.595625 / 1421.595625)
+  main          A15 an archive with names differing only in capitals is refused - PASS (archive holds the name data/A.txt twice (as data/a.txt, diff)
+  small blocks  A01 IF Average files 10 kHz apart (1 kHz channels) are refused - PASS (refused)
+  small blocks  A02 regridding makes no channels up outside the measured band - PASS ([nan, 10.0, 20.0, 30.0, nan])
+  small blocks  A03 time stamps: ifAvgEzCol 24-hour UTC; SDR# 12 AM = just after midnight - PASS (ifAvgEzCol True; SDR# 12:00:30 AM -> 2025-03-12 00:00:30+00:00)
+  small blocks  A04 a blank VLF cell stays under its own station - PASS ([[1.0, 2.0], [nan, 3.0]])
+  small blocks  A08 a time-series CSV with a heading line is recognised - PASS (timeseries)
+  small blocks  A13 the ezCol channel centres (# freqBinCentres) are used - PASS (1421.595625 / 1421.595625)
+  small blocks  A15 an archive with names differing only in capitals is refused - PASS (archive holds the name data/A.txt twice (as data/a.txt, diff)
+
+RESULT: PASS - both editions give identical and correct results
+
+
+V8.6 BETA (261226) - CHECKS
+===========================
+Run on 26 December 2026 (Windows 10, no receiver attached). New in V8.6: the tour film and chapter 26 of the manuals no longer say where the 33 recordings
+of 2024 were made. What the program calculates is unchanged.
+
+WHAT WAS TESTED
+1. The tour and a results film about the example were prepared in GNU Radio and in the Standalone version, and the words of all films searched for the place.
+2. The running program (GNU Radio 3.10.12 and the Standalone version, both flowgraphs in each): the usual checks, the example drift scan, the button of the film
+   maker, and the position that the tabs open with.
+3. Every file, every block of both flowgraphs and every manual compared with V8.5: only the version, its history, one scene of the tour, one sentence of
+   chapter 26 and page numbers in the contents and the index of the manuals are different.
+4. The check for other programs that may be using the receiver (Standalone version), as in V8.5.
+5. The page numbers in the contents and the index: every one of them compared with the page of its bookmark in OpenOffice 4. In Word a page may break
+   elsewhere, so that a number can be one page out.
+6. A search for private details (positions, the place of the observatory, addresses, paths of the author's PC) in every file, block and manual.
+
+WHAT WAS NOT TESTED (please check and report to contact@astronomy.me.uk)
+- A real receiver, also while a film is being made.
+- The installer on a clean computer.
+- The Standalone version, and the films, on Linux and macOS.
+
+RESULTS
+GNU Radio 3.10.12 (Python 3.12.9), main flowgraph - the example and the button: 9 of 9 checks passed
+  PASS  the example loads: 152 files, the note in its folder is not taken for data  152 .txt files, 1024 channels
+  PASS  Check data... finds no warning and five steady spikes  0
+  PASS  second patch of hydrogen near 1420.17 MHz, moving away  1420.166 MHz, +51 km/s, 0.93 dB there; 0.93 dB at 1420.17 and 0.21 dB at 1420.83 MHz
+  PASS    the same test does fail with the reversed example of V8.2  1420.838 MHz, -91 km/s, 0.92 dB there; 0.20 dB at 1420.17 and 0.92 dB at 1420.83 MHz
+  PASS    every level is there, in the opposite order; times and frequencies as before  (152, 1024)
+  PASS  one film button in the window, visible, and none on a tab  ['Make a film…']
+  PASS  at the top right, between Feedback... and Manuals  (['Feedback...', 'Make a film…', 'Manuals'], [(1290, 30, 91, 25, 91), (1387, 30, 104, 25, 104), (1497, 30, 75, 25, 75)], 1600)
+  PASS  the same in a window 1024 pixels wide, without scrolling  ([(714, 30, 91, 25, 91), (811, 30, 104, 25, 104), (921, 30, 75, 25, 75)], 1024, [0])
+  PASS  a click on it opens the window of the film maker  ('Make a film - 1420MHz Drift Scan Studio', ['Tour of the program', 'Results from the data that is loaded', 'Both: the tour, then the results', 'Captions in the picture', 'Quiet background music', 'Choose…'])
+GNU Radio 3.10.12 (Python 3.12.9), small blocks flowgraph - the example and the button: 9 of 9 checks passed
+  PASS  the example loads: 152 files, the note in its folder is not taken for data  152 .txt files, 1024 channels
+  PASS  Check data... finds no warning and five steady spikes  0
+  PASS  second patch of hydrogen near 1420.17 MHz, moving away  1420.166 MHz, +51 km/s, 0.93 dB there; 0.93 dB at 1420.17 and 0.21 dB at 1420.83 MHz
+  PASS    the same test does fail with the reversed example of V8.2  1420.838 MHz, -91 km/s, 0.92 dB there; 0.20 dB at 1420.17 and 0.92 dB at 1420.83 MHz
+  PASS    every level is there, in the opposite order; times and frequencies as before  (152, 1024)
+  PASS  one film button in the window, visible, and none on a tab  ['Make a film…']
+  PASS  at the top right, between Feedback... and Manuals  (['Feedback...', 'Make a film…', 'Manuals'], [(1290, 30, 91, 25, 91), (1387, 30, 104, 25, 104), (1497, 30, 75, 25, 75)], 1600)
+  PASS  the same in a window 1024 pixels wide, without scrolling  ([(714, 30, 91, 25, 91), (811, 30, 104, 25, 104), (921, 30, 75, 25, 75)], 1024, [0])
+  PASS  a click on it opens the window of the film maker  ('Make a film - 1420MHz Drift Scan Studio', ['Tour of the program', 'Results from the data that is loaded', 'Both: the tour, then the results', 'Captions in the picture', 'Quiet background music', 'Choose…'])
+Standalone engine (with the Python that the installer sets up), main flowgraph - the example and the button: 9 of 9 checks passed
+  PASS  the example loads: 152 files, the note in its folder is not taken for data  152 .txt files, 1024 channels
+  PASS  Check data... finds no warning and five steady spikes  0
+  PASS  second patch of hydrogen near 1420.17 MHz, moving away  1420.166 MHz, +51 km/s, 0.93 dB there; 0.93 dB at 1420.17 and 0.21 dB at 1420.83 MHz
+  PASS    the same test does fail with the reversed example of V8.2  1420.838 MHz, -91 km/s, 0.92 dB there; 0.20 dB at 1420.17 and 0.92 dB at 1420.83 MHz
+  PASS    every level is there, in the opposite order; times and frequencies as before  (152, 1024)
+  PASS  one film button in the window, visible, and none on a tab  ['Make a film…']
+  PASS  at the top right, between Feedback... and Manuals  (['Feedback...', 'Make a film…', 'Manuals'], [(1290, 30, 91, 25, 91), (1387, 30, 104, 25, 104), (1497, 30, 75, 25, 75)], 1600)
+  PASS  the same in a window 1024 pixels wide, without scrolling  ([(714, 30, 91, 25, 91), (811, 30, 104, 25, 104), (921, 30, 75, 25, 75)], 1024, [0])
+  PASS  a click on it opens the window of the film maker  ('Make a film - 1420MHz Drift Scan Studio', ['Tour of the program', 'Results from the data that is loaded', 'Both: the tour, then the results', 'Captions in the picture', 'Quiet background music', 'Choose…'])
+Standalone engine (with the Python that the installer sets up), small blocks flowgraph - the example and the button: 9 of 9 checks passed
+  PASS  the example loads: 152 files, the note in its folder is not taken for data  152 .txt files, 1024 channels
+  PASS  Check data... finds no warning and five steady spikes  0
+  PASS  second patch of hydrogen near 1420.17 MHz, moving away  1420.166 MHz, +51 km/s, 0.93 dB there; 0.93 dB at 1420.17 and 0.21 dB at 1420.83 MHz
+  PASS    the same test does fail with the reversed example of V8.2  1420.838 MHz, -91 km/s, 0.92 dB there; 0.20 dB at 1420.17 and 0.92 dB at 1420.83 MHz
+  PASS    every level is there, in the opposite order; times and frequencies as before  (152, 1024)
+  PASS  one film button in the window, visible, and none on a tab  ['Make a film…']
+  PASS  at the top right, between Feedback... and Manuals  (['Feedback...', 'Make a film…', 'Manuals'], [(1290, 30, 91, 25, 91), (1387, 30, 104, 25, 104), (1497, 30, 75, 25, 75)], 1600)
+  PASS  the same in a window 1024 pixels wide, without scrolling  ([(714, 30, 91, 25, 91), (811, 30, 104, 25, 104), (921, 30, 75, 25, 75)], 1024, [0])
+  PASS  a click on it opens the window of the film maker  ('Make a film - 1420MHz Drift Scan Studio', ['Tour of the program', 'Results from the data that is loaded', 'Both: the tour, then the results', 'Captions in the picture', 'Quiet background music', 'Choose…'])
+GNU Radio 3.10.12 (Python 3.12.9), main flowgraph - usual checks: 24 of 24 checks passed
+  PASS  window title  1420MHz Drift Scan Studio V8.6 BETA
+  PASS  all 14 tabs there, ezRA results among them  14
+  PASS  Rotation curve: Run
+  PASS    curve drawn and points listed  39 points, gLon 44-85 deg, R 5.54-7.94 kpc, V 172-305 km/s
+  PASS  Calibration: Calculate
+  PASS    receiver noise temperature is the 100 K put in    median receiver noise temperature (two-load Tsys) = 100 K (10-90%: 100 - 100 K)
+  PASS  Report (html) holds the calibration and the rotation curve  []
+  PASS  Report (docx) holds the calibration and the rotation curve  []
+  PASS  Report (pptx) holds the calibration and the rotation curve  []
+  PASS  no box takes the mouse wheel before it has been clicked  391 boxes on 14 tabs
+  PASS  Open it now? was passed on for all three reports  3
+  PASS  every tab opens
+  PASS  ezRA credited by its link, no person named for it  243543
+  PASS  the program goes by its own name  []
+  PASS  contact address
+  PASS  one maths thread  'libcblas.dll, liblapack.dll'
+  PASS  200 small curve fits take less than 2 s  0.053 s
+  PASS  C++ ezCol V1-2 is the collector used  ezCol251226aCpp241226V1-2
+  PASS  Plotly 3D: message without files, none with files  ('No .csv files in the', 1, '')
+  PASS  Plotly 3D and Graph3D list each file once, by its name  (['ezGLonAll580.csv   (ezPlotly default)'], ['ezGLonAll580.csv', 'ezGLonAll580.csv'])
+  PASS  Manuals window lists the manuals of V8.6  ['1420MHz_Drift_Scan_Studio_V8.6_Manual_261226.docx', '1420MHz_Drift_Scan_Studio_Standalone_V8.6_Manual_261226.docx', 'Graph3D_Plotter_Manual_v1.4_071226.docx', '1420MHz_Drift_Scan_3D_Viewer_GRC_Manual_V1.4_031226.docx', 'ezCon260906aCpp241226V1.4_Manual.docx']
+  PASS    every manual opens, no person named for ezRA, no earlier address  []
+  PASS  ezCon C++: right clock with reference samples  ('ezCon260906aCpp241226V1.4.exe', 20, ['2026-01-01 10:39'])
+  PASS  ezCon Python: right clock with reference samples  read in the program text; seaborn or astropy is not installed here
+GNU Radio 3.10.12 (Python 3.12.9), small blocks flowgraph - usual checks: 24 of 24 checks passed
+  PASS  window title  1420MHz Drift Scan Studio V8.6 BETA
+  PASS  all 14 tabs there, ezRA results among them  14
+  PASS  Rotation curve: Run
+  PASS    curve drawn and points listed  39 points, gLon 44-85 deg, R 5.54-7.94 kpc, V 172-305 km/s
+  PASS  Calibration: Calculate
+  PASS    receiver noise temperature is the 100 K put in    median receiver noise temperature (two-load Tsys) = 100 K (10-90%: 100 - 100 K)
+  PASS  Report (html) holds the calibration and the rotation curve  []
+  PASS  Report (docx) holds the calibration and the rotation curve  []
+  PASS  Report (pptx) holds the calibration and the rotation curve  []
+  PASS  no box takes the mouse wheel before it has been clicked  391 boxes on 14 tabs
+  PASS  Open it now? was passed on for all three reports  3
+  PASS  every tab opens
+  PASS  ezRA credited by its link, no person named for it  240183
+  PASS  the program goes by its own name  []
+  PASS  contact address
+  PASS  one maths thread  'libcblas.dll, liblapack.dll'
+  PASS  200 small curve fits take less than 2 s  0.040 s
+  PASS  C++ ezCol V1-2 is the collector used  ezCol251226aCpp241226V1-2
+  PASS  Plotly 3D: message without files, none with files  ('No .csv files in the', 1, '')
+  PASS  Plotly 3D and Graph3D list each file once, by its name  (['ezGLonAll580.csv   (ezPlotly default)'], ['ezGLonAll580.csv', 'ezGLonAll580.csv'])
+  PASS  Manuals window lists the manuals of V8.6  ['1420MHz_Drift_Scan_Studio_V8.6_small_blocks_Manual_261226.docx', '1420MHz_Drift_Scan_Studio_Standalone_V8.6_Manual_261226.docx', '1420MHz_Drift_Scan_Studio_V8.6_small_blocks_Block_Guide_261226.docx', 'Graph3D_Plotter_Manual_v1.4_071226.docx', '1420MHz_Drift_Scan_3D_Viewer_GRC_Manual_V1.4_031226.docx', 'ezCon260906aCpp241226V1.4_Manual.docx']
+  PASS    every manual opens, no person named for ezRA, no earlier address  []
+  PASS  ezCon C++: right clock with reference samples  ('ezCon260906aCpp241226V1.4.exe', 20, ['2026-01-01 10:39'])
+  PASS  ezCon Python: right clock with reference samples  read in the program text; seaborn or astropy is not installed here
+Standalone engine (with the Python that the installer sets up), main flowgraph - usual checks: 24 of 24 checks passed
+  PASS  window title  1420MHz Drift Scan Studio V8.6 BETA
+  PASS  all 14 tabs there, ezRA results among them  14
+  PASS  Rotation curve: Run
+  PASS    curve drawn and points listed  39 points, gLon 44-85 deg, R 5.54-7.94 kpc, V 172-305 km/s
+  PASS  Calibration: Calculate
+  PASS    receiver noise temperature is the 100 K put in    median receiver noise temperature (two-load Tsys) = 100 K (10-90%: 100 - 100 K)
+  PASS  Report (html) holds the calibration and the rotation curve  []
+  PASS  Report (docx) holds the calibration and the rotation curve  []
+  PASS  Report (pptx) holds the calibration and the rotation curve  []
+  PASS  no box takes the mouse wheel before it has been clicked  385 boxes on 14 tabs
+  PASS  Open it now? was passed on for all three reports  3
+  PASS  every tab opens
+  PASS  ezRA credited by its link, no person named for it  242941
+  PASS  the program goes by its own name  []
+  PASS  contact address
+  PASS  one maths thread  'mkl_rt.3.dll'
+  PASS  200 small curve fits take less than 2 s  0.075 s
+  PASS  C++ ezCol V1-2 is the collector used  ezCol251226aCpp241226V1-2
+  PASS  Plotly 3D: message without files, none with files  ('No .csv files in the', 1, '')
+  PASS  Plotly 3D and Graph3D list each file once, by its name  (['ezGLonAll580.csv   (ezPlotly default)'], ['ezGLonAll580.csv', 'ezGLonAll580.csv'])
+  PASS  Manuals window lists the manuals of V8.6  ['1420MHz_Drift_Scan_Studio_V8.6_Manual_261226.docx', '1420MHz_Drift_Scan_Studio_Standalone_V8.6_Manual_261226.docx', '1420MHz_Drift_Scan_Studio_V8.6_small_blocks_Block_Guide_261226.docx', 'Graph3D_Plotter_Manual_v1.4_071226.docx', '1420MHz_Drift_Scan_3D_Viewer_GRC_Manual_V1.4_031226.docx', 'ezCon260906aCpp241226V1.4_Manual.docx']
+  PASS    every manual opens, no person named for ezRA, no earlier address  []
+  PASS  ezCon C++: right clock with reference samples  ('ezCon260906aCpp241226V1.4.exe', 20, ['2026-01-01 10:39'])
+  PASS  ezCon Python: right clock with reference samples  ('ezCon.py', 20, ['2026-01-01 10:39'])
+Standalone engine (with the Python that the installer sets up), small blocks flowgraph - usual checks: 24 of 24 checks passed
+  PASS  window title  1420MHz Drift Scan Studio V8.6 BETA
+  PASS  all 14 tabs there, ezRA results among them  14
+  PASS  Rotation curve: Run
+  PASS    curve drawn and points listed  39 points, gLon 44-85 deg, R 5.54-7.94 kpc, V 172-305 km/s
+  PASS  Calibration: Calculate
+  PASS    receiver noise temperature is the 100 K put in    median receiver noise temperature (two-load Tsys) = 100 K (10-90%: 100 - 100 K)
+  PASS  Report (html) holds the calibration and the rotation curve  []
+  PASS  Report (docx) holds the calibration and the rotation curve  []
+  PASS  Report (pptx) holds the calibration and the rotation curve  []
+  PASS  no box takes the mouse wheel before it has been clicked  385 boxes on 14 tabs
+  PASS  Open it now? was passed on for all three reports  3
+  PASS  every tab opens
+  PASS  ezRA credited by its link, no person named for it  239577
+  PASS  the program goes by its own name  []
+  PASS  contact address
+  PASS  one maths thread  'mkl_rt.3.dll'
+  PASS  200 small curve fits take less than 2 s  0.052 s
+  PASS  C++ ezCol V1-2 is the collector used  ezCol251226aCpp241226V1-2
+  PASS  Plotly 3D: message without files, none with files  ('No .csv files in the', 1, '')
+  PASS  Plotly 3D and Graph3D list each file once, by its name  (['ezGLonAll580.csv   (ezPlotly default)'], ['ezGLonAll580.csv', 'ezGLonAll580.csv'])
+  PASS  Manuals window lists the manuals of V8.6  ['1420MHz_Drift_Scan_Studio_V8.6_small_blocks_Manual_261226.docx', '1420MHz_Drift_Scan_Studio_Standalone_V8.6_Manual_261226.docx', '1420MHz_Drift_Scan_Studio_V8.6_small_blocks_Block_Guide_261226.docx', 'Graph3D_Plotter_Manual_v1.4_071226.docx', '1420MHz_Drift_Scan_3D_Viewer_GRC_Manual_V1.4_031226.docx', 'ezCon260906aCpp241226V1.4_Manual.docx']
+  PASS    every manual opens, no person named for ezRA, no earlier address  []
+  PASS  ezCon C++: right clock with reference samples  ('ezCon260906aCpp241226V1.4.exe', 20, ['2026-01-01 10:39'])
+  PASS  ezCon Python: right clock with reference samples  ('ezCon.py', 20, ['2026-01-01 10:39'])
+Check for other programs (Standalone version, Windows): 11 of 11 checks passed
+  PASS  control, without a degree sign: Galaxy Studio and Drift Scan Studio are found  {'galaxy_studio.py': '1420MHz Galaxy Studio', 'ezra_gui.py': 'another 1420MHz Drift Scan Studio'}
+  PASS  a program with a degree sign in its command line runs: Galaxy Studio and Drift Scan Studio are still found  {'galaxy_studio.py': '1420MHz Galaxy Studio', 'ezra_gui.py': 'another 1420MHz Drift Scan Studio'}
+  PASS  no UnicodeDecodeError
+  PASS  a Python program without a receiver is not listed
+  PASS  the stand-ins run
+  PASS  without PowerShell (tasklist): the receiver program rtl_tcp is found  rtl_tcp server
+  PASS  a running program with a degree sign in its name counts as running  True
+  PASS  Linux / macOS (ps, imitated): a byte that is not UTF-8 does not stop the list  [(77, 1, 'python3', 'python3 galaxy_studio.py'), (78, 1, 'python3', 'python3 x.py 20 �C')]
+  PASS  closing it (the stand-in of this test) works  []
+  PASS  Close_Other_SDR_Programs.bat lists both and, without an answer, leaves them running  1420MHz Galaxy Studio        python.exe
+  PASS  every list and every answer is read this way  5 of 5
+GNU Radio 3.10.12 (Python 3.12.9), main flowgraph, new user - the position that the tabs open with: 11 of 11 checks passed
+  PASS  new: the Sky map opens at Greenwich, UK  ('Greenwich, UK', 51.48, 0.0)
+  PASS    the map is drawn for it  ('Greenwich, UK', 51.48, 0.0)
+  PASS    Stellarium would be sent that place  [(51.48, 0.0, 'Greenwich, UK')]
+  PASS    the ezCol capture tab opens at Greenwich  (51.48, 0.0, 46)
+  PASS    that site is what is saved
+  PASS    the help tells people to type in their own position
+  PASS    the ezCol capture tab asks for your position
+  PASS    every other box for a latitude and longitude opens at Greenwich  [('IfAvgEzColPage', 51.48, 0.0), ('GalaxyPage', 51.48, 0.0)]
+  PASS    the copy button takes over the position of the ezCol capture tab  ('My own site', 40.0, -100.0)
+  PASS    only the example position is called Greenwich  ('my observatory', 51.48, -100.0)
+  PASS    a position typed in is saved for next time
+Standalone engine (with the Python that the installer sets up), main flowgraph, new user - the position that the tabs open with: 11 of 11 checks passed
+  PASS  new: the Sky map opens at Greenwich, UK  ('Greenwich, UK', 51.48, 0.0)
+  PASS    the map is drawn for it  ('Greenwich, UK', 51.48, 0.0)
+  PASS    Stellarium would be sent that place  [(51.48, 0.0, 'Greenwich, UK')]
+  PASS    the ezCol capture tab opens at Greenwich  (51.48, 0.0, 46)
+  PASS    that site is what is saved
+  PASS    the help tells people to type in their own position
+  PASS    the ezCol capture tab asks for your position
+  PASS    every other box for a latitude and longitude opens at Greenwich  [('IfAvgEzColPage', 51.48, 0.0), ('GalaxyPage', 51.48, 0.0)]
+  PASS    the copy button takes over the position of the ezCol capture tab  ('My own site', 40.0, -100.0)
+  PASS    only the example position is called Greenwich  ('my observatory', 51.48, -100.0)
+  PASS    a position typed in is saved for next time
+Films: the tour, and the results of the example - GNU Radio, main flowgraph: 0 faults
+  tour film: 23 scenes, 11 minutes
+  results film: 15 scenes, 7.1 minutes
+Films: the tour, and the results of the example - Standalone engine, main flowgraph: 0 faults
+  tour film: 23 scenes, 11 minutes
+  results film: 15 scenes, 7.1 minutes

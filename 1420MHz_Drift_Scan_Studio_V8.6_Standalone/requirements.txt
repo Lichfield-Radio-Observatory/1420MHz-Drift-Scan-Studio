@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# 1420MHz Drift Scan Studio Standalone - packages for installing into an existing Python 3.10-3.13.
+# V3.2 (audit F21): major-version ranges this program has been run with. For an exact, reproducible environment
+# use the installer (_1_INSTALL_...): it records every package and build it installed in
+# installed_packages_lock.txt, and the offline bundle installs an exact, hash-checked list.
+numpy>=1.24,<3
+scipy>=1.10,<2
+PyQt5>=5.15,<5.16
+pyqtgraph>=0.13,<0.15
+pyyaml>=6,<7
+matplotlib>=3.7,<4
+pillow>=9             # the films (V8.2); matplotlib needs it too
+sounddevice>=0.4,<0.6
+pyzmq>=25,<28
+astropy>=5.3,<8
+h5py>=3.8,<4
+pandas>=2.0,<3
+plotly>=5.18,<7
+seaborn>=0.12,<0.14
+opencv-python>=4.8,<5
+pyrtlsdr<0.4          # 0.4+ needs rtlsdr_set_dithering (RadioScope V5.2)
+setuptools<82         # pyrtlsdr 0.3 uses pkg_resources

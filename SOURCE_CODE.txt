@@ -1,0 +1,34 @@
+1420MHz Drift Scan Studio V8.6 BETA (26 December 2026, 261226) - where the source code is
+==========================================================================================
+Everything in this download that is not plain text or Python comes with its source code, or says below where it is.
+All the Python of the program is inside the flowgraphs (.grc files are text: every block's code can be read in GNU
+Radio Companion or any text editor). Licences: LICENSING.txt in each edition folder.
+
+Compiled program                         Source code                                        Licence
+---------------------------------------  -------------------------------------------------  -----------------------
+ezCol collector, C++ port of ezRA's       ezCol_Cpp_source\ezColCpp.cpp, BUILD.txt, tests     GPL-3.0-or-later
+  ezCol251226a.py: ezCol251226aCpp241226V1-2(.exe), in ezRA_Cpp_programs_031226 of each edition
+Processing engines (C++, assembly):       ezRA_native_engines_source_081226 (cpp, asm, rust,   AGPL-3.0
+  ezra_engines_*.dll / .so, also           binaries, engines_selftest.py)
+  embedded in the flowgraphs
+3-D engine dss3d V2.0: dss3d.dll /        dss3d_cpp_build_V2.0_081226\dss3d.cpp and build     GPL-3.0
+  libdss3d.so (also embedded)              steps, in each edition folder
+C++ ezSky, port of ezRA's                 ezRA_Cpp_sources\ezSky250808aCpp171226V1-1         GPL-3.0-or-later
+  ezSky250808a.py: ezSky250808aCpp171226V1-1(.exe),  (build.sh, common, ezSky)
+  in ezRA_Cpp_programs_031226
+C++ ezCon, port of ezRA's                 ezRA_Cpp_sources\ezCon260906aCpp241226V1.4           GPL-3.0-or-later
+  ezCon260906a.py: ezCon260906aCpp241226V1.4(.exe),  (build scripts, src)
+  in ezRA_Cpp_programs_031226
+Other C++ ports of the ezRA               by Andrew Thornett from ezRA (github.com/tedcline/ GPL-3.0-or-later
+  programs: ezPlot250328aCpp021226V1-0,   ezRA): ezPlot250328a.py, ezGal250808a.py,
+                                          ezGLon250708a.py. Their C++
+  ezGal250808aCpp021226V1-0,              source is available from Andrew Thornett
+  ezGLon250708aCpp021226V1-0              (contact@astronomy.me.uk) on request, free of
+  (ezRA_Cpp_programs_031226)              charge, for at least three years.
+
+The Python programs of ezRA (ezCon, ezPlot, ezSky, ezGal, ezGLon, ezFix, ezWhen, ezPlotly, ezCol and the
+two IF Average converters) are embedded in the flowgraphs as published (GPL-3.0, github.com/tedcline/ezRA);
+the few changes are named in LICENSING.txt and carry dated notes in the code.
+
+BETA software - provided free, with no warranty and no liability; use it at your own risk (DISCLAIMER.txt).
+Andrew Thornett - astronomy.me.uk - contact@astronomy.me.uk

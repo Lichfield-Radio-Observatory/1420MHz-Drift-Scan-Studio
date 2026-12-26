@@ -1,0 +1,19 @@
+{
+ "form": "1420MHz-Drift-Scan-Studio-feedback-1",
+ "program": "1420MHz Drift Scan Studio",
+ "version": "V6.2 BETA",
+ "type": "problem",
+ "ratings": {
+  "overall": 7,
+  "ease": null,
+  "reliability": 3
+ },
+ "text": "Test from the server README.\nSecond line.",
+ "name": "Test User",
+ "email": "tester@example.com",
+ "details": {
+  "Version": "V6.2 BETA"
+ },
+ "log": "",
+ "report": "1420MHz Drift Scan Studio - feedback\nType: Problem\n\nTest from the server README.\n"
+}

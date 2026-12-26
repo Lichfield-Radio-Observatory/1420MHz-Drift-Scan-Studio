@@ -1,0 +1,18 @@
+[package]
+name = "ezra_engines_rust"
+version = "1.0.0"
+edition = "2021"
+description = "1420MHz Drift Scan Studio V5.6 BETA (081226) - processing engines, Rust version (no external crates)"
+license = "AGPL-3.0-only"
+authors = ["Andrew Thornett <contact@astronomy.me.uk>"]
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
