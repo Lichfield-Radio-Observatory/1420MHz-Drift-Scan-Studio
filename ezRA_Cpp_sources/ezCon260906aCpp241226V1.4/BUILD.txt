@@ -1,0 +1,19 @@
+ezCon260906aCpp241226V1.4 - C++ port of the ezRA program ezCon260906a.py (https://github.com/tedcline/ezRA)
+Port by Andrew Thornett - GPL-3.0-or-later - contact@astronomy.me.uk
+
+What changed from V1.3 (1 December 2026): one function, keepEzConOutRows in src\ezc_proc.h. It now thins the list of times and the
+raw sample numbers together with the spectra, so the clock on the charts is right when the data contain reference samples.
+Everything else is the source of V1.3 with the new version name.
+
+How the programs in this download were built (zig 0.17 from the Python package ziglang, on Windows; in this folder):
+  Windows   python -m ziglang c++ --target=x86_64-windows-msvc -std=c++17 -O2 -ffreestanding -fno-exceptions -fno-rtti
+              -fno-threadsafe-statics -fno-sanitize=all -fno-stack-protector -w -c src\ezCon260906aCpp241226V1.4.cpp -o c.obj
+            python -m ziglang dlltool -m i386:x86-64 -d ucrt.def -l ucrt.lib
+            python -m ziglang dlltool -m i386:x86-64 -d k32.def -l k32.lib
+            python -m ziglang lld-link /out:ezCon260906aCpp241226V1.4.exe /entry:mainCRTStartup /subsystem:console /nodefaultlib
+              /stack:8388608,1048576 /opt:ref c.obj ucrt.lib k32.lib
+  Linux     python -m ziglang c++ --target=x86_64-linux-musl -std=c++17 -O3 -fno-exceptions -fno-rtti -fno-sanitize=all -w -static -s
+              -o ezCon260906aCpp241226V1.4 src\ezCon260906aCpp241226V1.4.cpp -lpthread
+
+The scripts build_windows.bat, build_windows_on_linux.sh and build_linux.sh build the same programs with LLVM or g++.
+Free software, no warranty, no liability; use it at your own risk.

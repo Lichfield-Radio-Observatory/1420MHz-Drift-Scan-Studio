@@ -1,0 +1,18 @@
+ezCol C++ (ezCol251226aCpp241226V1-2) - C++ port of ezRA's ezCol251226a.py (GPL-3.0-or-later)
+==========================================================================================
+Needs only a C++17 compiler: the SDR libraries (rtlsdr.dll / librtlsdr, SoapySDR) are loaded at run time.
+
+Linux:    g++ -O2 -std=c++17 -o ezCol251226aCpp241226V1-2 ezColCpp.cpp -ldl -lpthread
+Windows:  g++ -O2 -std=c++17 -static -o ezCol251226aCpp241226V1-2.exe ezColCpp.cpp          (MinGW-w64)
+    or    zig c++ -target x86_64-windows-gnu -O2 -std=c++17 -static -s -o ezCol251226aCpp241226V1-2.exe ezColCpp.cpp
+          (V1-1 was built this way, with zig 0.17 from the Python package ziglang. V1-2 is V1-1 with three texts changed
+          in the finished programs - two printed lines and the version - so its machine code is that of V1-1; the same
+          three changes are in ezColCpp.cpp.)
+
+Test without an SDR:  ezCol251226aCpp241226V1-2 -ezColDriver test -ezColIntegQty 3000 -ezColSampleMax 5
+Tests (Linux, bash):  tests/test_collector.sh ./ezCol251226aCpp241226V1-2
+   - ending with the input left open, stop, Ctrl+C, a full disk, a failed relay command, a test tone on the
+     frequency axis; tests/mock_rtlsdr.c is a TEST-ONLY stand-in RTL-SDR library (refused settings, another
+     sample rate, unplugged) - build it with: gcc -shared -fPIC -O2 -o tests/librtlsdr.so.0 tests/mock_rtlsdr.c
+     (the test script looks for it in its own folder, or in the folder named by MOCK=...)
+Manual: Manuals\ezCol251226aCpp241226V1-2_Manual.docx

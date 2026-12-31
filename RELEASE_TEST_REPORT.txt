@@ -1,0 +1,710 @@
+1420MHz Drift Scan Studio - release test V7.1 (audit F25, A09)
+main: 1420MHz_Drift_Scan_Studio_V8.9.grc
+small blocks: 1420MHz_Drift_Scan_Studio_V8.9_small_blocks.grc
+
+main          observing_tools a8a5089cfb6e...  drift_scan_studio 74960e0f53e9...  VLF readers a9efd731995a...
+small blocks  observing_tools a8a5089cfb6e...  drift_scan_studio 74960e0f53e9...  VLF readers 04f1b63cd568...
+
+1. Both editions give the same results
+  n_ifavg  identical in both editions: YES 
+  epochs   identical in both editions: YES 
+  corr     identical in both editions: YES 
+  vel      identical in both editions: YES 
+  raw      identical in both editions: YES 
+  mxb      identical in both editions: YES 
+  g3d      identical in both editions: YES 
+
+2. Against values that do not come from the program
+  LSRK correction (built-in method) against astropy: largest difference 0.020 km/s - PASS
+  IF Average time stamps: 60 files every 120 s from 20:00:30 UTC - PASS
+  injected line in the middle spectrum: -1.68 km/s LSRK; found at -2.13 km/s (channel 1.98 km/s) - PASS
+
+3. Faults found by the audit of V6.4 stay fixed; frequencies of ezCol files (V8.7)
+  main          A01 IF Average files 10 kHz apart (1 kHz channels) are refused - PASS (refused)
+  main          A02 regridding makes no channels up outside the measured band - PASS ([nan, 10.0, 20.0, 30.0, nan])
+  main          A03 time stamps: ifAvgEzCol 24-hour UTC; SDR# 12 AM = just after midnight - PASS (ifAvgEzCol True; SDR# 12:00:30 AM -> 2025-03-12 00:00:30+00:00)
+  main          A04 a blank VLF cell stays under its own station - PASS ([[1.0, 2.0], [nan, 3.0]])
+  main          A08 a time-series CSV with a heading line is recognised - PASS (timeseries)
+  main          A13 the ezCol channel centres (# freqBinCentres) are used - PASS (1421.595625 / 1421.595625)
+  main          V8.7 a file of the original ezCol: channel 128 of 256 is at 1420.405 MHz - PASS (channel 128 at 1420.405000 / 1420.405000 MHz)
+  main          V8.7 files of this program: the first channel at freqMin, the last at freqMax - PASS (first and last channel as written)
+  main          V8.7 prepared files (Multiple data sets) are read back to the same frequencies - PASS (two grids read back)
+  main          V8.7 Milky Way map: the speed of a channel comes from its own frequency - PASS (channel at 1420.405 MHz: 0.159 km/s)
+  main          V8.8 the standard ezGal and the new one (corrected) are both there - PASS (both flowgraphs; plot ezGal511 takes the speed of each channel)
+  main          V8.9 right speeds: the copies for ezCon have the line in the middle of the band - PASS (both flowgraphs: 255 channels, the hydrogen line in the middle; 254 channels of the custom grid stay)
+  main          A15 an archive with names differing only in capitals is refused - PASS (archive holds the name data/A.txt twice (as data/a.txt, diff)
+  small blocks  A01 IF Average files 10 kHz apart (1 kHz channels) are refused - PASS (refused)
+  small blocks  A02 regridding makes no channels up outside the measured band - PASS ([nan, 10.0, 20.0, 30.0, nan])
+  small blocks  A03 time stamps: ifAvgEzCol 24-hour UTC; SDR# 12 AM = just after midnight - PASS (ifAvgEzCol True; SDR# 12:00:30 AM -> 2025-03-12 00:00:30+00:00)
+  small blocks  A04 a blank VLF cell stays under its own station - PASS ([[1.0, 2.0], [nan, 3.0]])
+  small blocks  A08 a time-series CSV with a heading line is recognised - PASS (timeseries)
+  small blocks  A13 the ezCol channel centres (# freqBinCentres) are used - PASS (1421.595625 / 1421.595625)
+  small blocks  V8.7 a file of the original ezCol: channel 128 of 256 is at 1420.405 MHz - PASS (channel 128 at 1420.405000 / 1420.405000 MHz)
+  small blocks  V8.7 files of this program: the first channel at freqMin, the last at freqMax - PASS (first and last channel as written)
+  small blocks  V8.7 prepared files (Multiple data sets) are read back to the same frequencies - PASS (two grids read back)
+  small blocks  V8.7 Milky Way map: the speed of a channel comes from its own frequency - PASS (channel at 1420.405 MHz: 0.159 km/s)
+  small blocks  V8.8 the standard ezGal and the new one (corrected) are both there - PASS (both flowgraphs; plot ezGal511 takes the speed of each channel)
+  small blocks  V8.9 right speeds: the copies for ezCon have the line in the middle of the band - PASS (both flowgraphs: 255 channels, the hydrogen line in the middle; 254 channels of the custom grid stay)
+  small blocks  A15 an archive with names differing only in capitals is refused - PASS (archive holds the name data/A.txt twice (as data/a.txt, diff)
+
+RESULT: PASS - both editions give identical and correct results
+
+
+V8.9 BETA (311226) - CHECKS
+===========================
+Run on 31 December 2026 (Windows 10, no receiver attached). New in V8.9: the tick "Right speeds in ezCon, ezGal and ezGLon" on the ezRA programs tab.
+
+WHAT WAS TESTED
+1. The new tick in the running program (GNU Radio 3.10.12 and the Standalone version, both flowgraphs in each), with made-up recordings and one real day:
+   folders, single files and the working folder; ezCon in Python and in C++; both versions of ezGal in Python and in C++; options with channel numbers;
+   files that have the hydrogen line in the middle already; RFI removal first; settings; batch files with and without Python; Multiple data sets, also with
+   the custom grid of 254 channels; a run that is cancelled. The original files stay as they are.
+2. Without the tick: ezCon, ezPlot, ezSky, ezGal and ezGLon on a real day in V8.8 and in V8.9, in Python and in C++, both flowgraphs. Every file compared:
+   the same, but for the clock and the names of folders. The C++ programs are the same to the byte.
+3. Five real days against the LAB survey of hydrogen, with the tick and without it, both recorders, and the frequencies that V8.7 corrected.
+4. ezGal and ezGLon with files of 256 and of 255 channels together: they stop with an error, in Python and in C++. They give no wrong picture.
+5. The running program: the usual checks, the two versions of ezGal, the example drift scan, the button of the film maker, and the position that the tabs open with.
+6. Every file, every block of both flowgraphs and every manual compared with V8.8: only the version, its history, the new step, the texts about it, and page
+   numbers in the contents and the index are different.
+7. The check for other programs that may be using the receiver (Standalone version), as in V8.8.
+8. The page numbers in the contents and the index: every one of them compared with the page of its bookmark in OpenOffice 4. In Word a page may break
+   elsewhere, so that a number can be one page out.
+9. The tour and a results film about the example were prepared in GNU Radio and in the Standalone version.
+10. A search for private details (positions, the place of the observatory, addresses, paths of the author's PC) in every file, block and manual.
+
+WHAT WAS NOT TESTED (please check and report to contact@astronomy.me.uk)
+- The new tick with recordings of other telescopes, and with real recordings of other bandwidths or numbers of channels (only made-up ones).
+- A real receiver, also while a film is being made.
+- The Rust engine: the program unpacks it only when a user chooses it, because some virus checkers block it. It gets the frequencies
+  from the same function as the C++ and machine code engines.
+- The installer on a clean computer.
+- The Standalone version, and the films, on Linux and macOS.
+
+RESULTS
+Hydrogen speeds against the LAB survey, five real days: speed (km/s) that must be added to agree with LAB, middle of the five days
+  ezGal's own speeds, files as recorded (without the tick): 1.24. Milky Way map: 0.09. Spectra as the program reads them: V8.6 1.08, V8.9 0.09.
+  Files prepared with the custom grid of 254 channels: ezGal's own speeds 0.02, Milky Way map 0.02.
+  With the tick "Right speeds": ezGal's own speeds 0.13, Milky Way map -0.03.
+  The single days differ from this by up to 0.8 km/s (all of them with the same telescope and the same settings).
+Without the tick, V8.8 against V8.9 - main flowgraph: the same
+  PASS  600 files: 5 the same text except for the clock and the folder, 595 the same to the byte
+  PASS  C++ programs the same to the byte: _V8.8_GRC
+  PASS  C++ programs the same to the byte: _V8.8_Standalone
+  PASS  C++ programs the same to the byte: _V8.8_small_blocks_GRC
+Without the tick, V8.8 against V8.9 - small blocks flowgraph: the same
+  PASS  600 files: 6 the same text except for the clock and the folder, 594 the same to the byte
+Frequencies, code of both flowgraphs: 70 of 70 checks passed
+  PASS  the same rule in all three blocks
+  PASS  original ezCol: Python, Drift Scan tab, cpp, asm, all readers  1419.205000 - 1421.595625
+  PASS  original ezCol with its command line: Python, Drift Scan tab, cpp, asm, all readers  1419.205000 - 1421.595625
+  PASS  C++ ezCol, old way of writing: Python, Drift Scan tab, cpp, asm, all readers  1419.205000 - 1421.595625
+  PASS    the same as in V8.6
+  PASS  C++ ezCol V1-2: Python, Drift Scan tab, cpp, asm, all readers  1419.205000 - 1421.595625
+  PASS    the same as in V8.6
+  PASS  own recording of V8.6: Python, Drift Scan tab, cpp, asm, all readers  1419.205000 - 1421.595625
+  PASS    the same as in V8.6
+  PASS  own recording of V8.7: Python, Drift Scan tab, cpp, asm, all readers  1419.205000 - 1421.595625
+  PASS    the same as in V8.6
+  PASS  own recording, 2.56 MHz: Python, Drift Scan tab, cpp, asm, all readers  1419.125000 - 1421.675000
+  PASS    the same as in V8.6
+  PASS  own recording before V3.1 (the edges): Python, Drift Scan tab, cpp, asm, all readers  1419.205000 - 1421.595625
+  PASS  Galaxy Studio: Python, Drift Scan tab, cpp, asm, all readers  1419.205000 - 1421.595630
+  PASS    the same as in V8.6
+  PASS  HI Calibrator V1.1: Python, Drift Scan tab, cpp, asm, all readers  1419.205000 - 1421.595625
+  PASS  ezRA's ezColIFAvg: Python, Drift Scan tab, cpp, asm, all readers  1419.200000 - 1421.600000
+  PASS  falling: Python, Drift Scan tab, cpp, asm, all readers  1421.595625 - 1419.205000
+  PASS  practice data of V8.6: Python, Drift Scan tab, cpp, asm, all readers  1419.205752 - 1421.605752
+  PASS  channel 128 of an original file at 1420.405 MHz  1420.405000 (V8.6: 1420.409725)
+  PASS  an original file and an own recording have the same channels
+  PASS  ezCol -> IF Average -> ezCol: the same frequencies, and the line  freqMin 1419.205000 freqMax 1421.595625 freqBinQty 256
+  PASS  a conversion made by V8.6 from an original file is not used again  conv_main_IFAvg_from_ezCol_2
+  PASS    the new one is
+  PASS    its frequencies
+  PASS  a conversion made by V8.6 from an own recording is used again
+  PASS  practice data: a channel on the line, a usual band
+  PASS  the custom grid: hydrogen in the middle, inside an original recording, channels as fine  (1419.219815, 1421.59169, 254)
+  PASS  prepared files: four sources, up to four grids, read back the same by every reader, also without the line
+  PASS  Milky Way map: the channel at 1420.405 MHz  0.159 km/s; V8.6 -0.997
+  PASS    the same for an own recording
+  PASS  ezRA results: without a header the usual band
+  PASS  a calibration of V8.6 still fits
+  PASS  the preview of the RFI removal uses the rule
+  PASS  the same rule in all three blocks
+  PASS  original ezCol: Python, Drift Scan tab, cpp, asm, all readers  1419.205000 - 1421.595625
+  PASS  original ezCol with its command line: Python, Drift Scan tab, cpp, asm, all readers  1419.205000 - 1421.595625
+  PASS  C++ ezCol, old way of writing: Python, Drift Scan tab, cpp, asm, all readers  1419.205000 - 1421.595625
+  PASS    the same as in V8.6
+  PASS  C++ ezCol V1-2: Python, Drift Scan tab, cpp, asm, all readers  1419.205000 - 1421.595625
+  PASS    the same as in V8.6
+  PASS  own recording of V8.6: Python, Drift Scan tab, cpp, asm, all readers  1419.205000 - 1421.595625
+  PASS    the same as in V8.6
+  PASS  own recording of V8.7: Python, Drift Scan tab, cpp, asm, all readers  1419.205000 - 1421.595625
+  PASS    the same as in V8.6
+  PASS  own recording, 2.56 MHz: Python, Drift Scan tab, cpp, asm, all readers  1419.125000 - 1421.675000
+  PASS    the same as in V8.6
+  PASS  own recording before V3.1 (the edges): Python, Drift Scan tab, cpp, asm, all readers  1419.205000 - 1421.595625
+  PASS  Galaxy Studio: Python, Drift Scan tab, cpp, asm, all readers  1419.205000 - 1421.595630
+  PASS    the same as in V8.6
+  PASS  HI Calibrator V1.1: Python, Drift Scan tab, cpp, asm, all readers  1419.205000 - 1421.595625
+  PASS  ezRA's ezColIFAvg: Python, Drift Scan tab, cpp, asm, all readers  1419.200000 - 1421.600000
+  PASS  falling: Python, Drift Scan tab, cpp, asm, all readers  1421.595625 - 1419.205000
+  PASS  practice data of V8.6: Python, Drift Scan tab, cpp, asm, all readers  1419.205752 - 1421.605752
+  PASS  channel 128 of an original file at 1420.405 MHz  1420.405000 (V8.6: 1420.409725)
+  PASS  an original file and an own recording have the same channels
+  PASS  ezCol -> IF Average -> ezCol: the same frequencies, and the line  freqMin 1419.205000 freqMax 1421.595625 freqBinQty 256
+  PASS  a conversion made by V8.6 from an original file is not used again  conv_small_IFAvg_from_ezCol_2
+  PASS    the new one is
+  PASS    its frequencies
+  PASS  a conversion made by V8.6 from an own recording is used again
+  PASS  practice data: a channel on the line, a usual band
+  PASS  the custom grid: hydrogen in the middle, inside an original recording, channels as fine  (1419.219815, 1421.59169, 254)
+  PASS  prepared files: four sources, up to four grids, read back the same by every reader, also without the line
+  PASS  Milky Way map: the channel at 1420.405 MHz  0.159 km/s; V8.6 -0.997
+  PASS    the same for an own recording
+  PASS  ezRA results: without a header the usual band
+  PASS  a calibration of V8.6 still fits
+  PASS  the preview of the RFI removal uses the rule
+Real days: 12 of 12 checks passed
+  PASS  day 1: channel 128 at 1420.405 MHz; Python, the engines and the Drift Scan tab agree  1420.405000
+  PASS  day 1: "Right speeds" leaves out the first channel, both flowgraphs the same  (255, (1, 0), True)
+  PASS  day 2: channel 128 at 1420.405 MHz; Python, the engines and the Drift Scan tab agree  1420.405000
+  PASS  day 2: "Right speeds" leaves out the first channel, both flowgraphs the same  (255, (1, 0), True)
+  PASS  day 3: channel 128 at 1420.405 MHz; Python, the engines and the Drift Scan tab agree  1420.405000
+  PASS  day 3: "Right speeds" leaves out the first channel, both flowgraphs the same  (255, (1, 0), True)
+  PASS  day 4: channel 128 at 1420.405 MHz; Python, the engines and the Drift Scan tab agree  1420.405000
+  PASS  day 4: "Right speeds" leaves out the first channel, both flowgraphs the same  (255, (1, 0), True)
+  PASS  day 5: channel 128 at 1420.405 MHz; Python, the engines and the Drift Scan tab agree  1420.405000
+  PASS  day 5: "Right speeds" leaves out the first channel, both flowgraphs the same  (255, (1, 0), True)
+  PASS  speeds agree with LAB within 0.4 km/s (map, reader, custom grid in ezGal and in the map)
+  PASS  with the tick "Right speeds" ezGal and the map agree with LAB within 0.4 km/s, on all 5 days  ezGal 0.13, map -0.03; ezGal without the tick 1.24
+Recorders (GNU Radio 3.10.12): 24 of 24 checks passed
+  PASS  sink, main, 2.400 MHz: one more line, otherwise the same file; the same frequencies in V8.6 and V8.9  1419.205000 - 1421.595625
+  PASS  writer, main, 2.400 MHz: one more line, otherwise the same file; the same frequencies in V8.6 and V8.9  1419.205000 - 1421.595625
+  PASS    a tone sent at 1421.061250 MHz is found at  1421.061250
+  PASS  sink, small_blocks, 2.400 MHz: one more line, otherwise the same file; the same frequencies in V8.6 and V8.9  1419.205000 - 1421.595625
+  PASS  writer, small_blocks, 2.400 MHz: one more line, otherwise the same file; the same frequencies in V8.6 and V8.9  1419.205000 - 1421.595625
+  PASS    a tone sent at 1421.061250 MHz is found at  1421.061250
+  PASS  sink, main, 2.560 MHz: one more line, otherwise the same file; the same frequencies in V8.6 and V8.9  1419.125000 - 1421.675000
+  PASS  writer, main, 2.560 MHz: one more line, otherwise the same file; the same frequencies in V8.6 and V8.9  1419.125000 - 1421.675000
+  PASS    a tone sent at 1421.105000 MHz is found at  1421.105000
+  PASS  sink, small_blocks, 2.560 MHz: one more line, otherwise the same file; the same frequencies in V8.6 and V8.9  1419.125000 - 1421.675000
+  PASS  writer, small_blocks, 2.560 MHz: one more line, otherwise the same file; the same frequencies in V8.6 and V8.9  1419.125000 - 1421.675000
+  PASS    a tone sent at 1421.105000 MHz is found at  1421.105000
+  PASS  sink, main, 2.048 MHz: one more line, otherwise the same file; the same frequencies in V8.6 and V8.9  1418.976000 - 1421.016000
+  PASS  writer, main, 2.048 MHz: one more line, otherwise the same file; the same frequencies in V8.6 and V8.9  1418.976000 - 1421.016000
+  PASS    a tone sent at 1420.560000 MHz is found at  1420.560000
+  PASS  sink, small_blocks, 2.048 MHz: one more line, otherwise the same file; the same frequencies in V8.6 and V8.9  1418.976000 - 1421.016000
+  PASS  writer, small_blocks, 2.048 MHz: one more line, otherwise the same file; the same frequencies in V8.6 and V8.9  1418.976000 - 1421.016000
+  PASS    a tone sent at 1420.560000 MHz is found at  1420.560000
+  PASS  sink, main, 6.000 MHz: one more line, otherwise the same file; the same frequencies in V8.6 and V8.9  1417.405752 - 1423.382314
+  PASS  writer, main, 6.000 MHz: one more line, otherwise the same file; the same frequencies in V8.6 and V8.9  1417.405752 - 1423.382314
+  PASS    a tone sent at 1422.046377 MHz is found at  1422.046377
+  PASS  sink, small_blocks, 6.000 MHz: one more line, otherwise the same file; the same frequencies in V8.6 and V8.9  1417.405752 - 1423.382314
+  PASS  writer, small_blocks, 6.000 MHz: one more line, otherwise the same file; the same frequencies in V8.6 and V8.9  1417.405752 - 1423.382314
+  PASS    a tone sent at 1422.046377 MHz is found at  1422.046377
+GNU Radio 3.10.12 (Python 3.12.9), main flowgraph - the tick "Right speeds": 54 of 54 checks passed
+  PASS  the tick is there, on from the start, and says what it does
+  PASS  256 channels of ezCol: the first one is left out, 0.16 km/s remain (1.33 before)
+  PASS  1024 channels; frequencies that fall; a file that is right already
+  PASS  no channels are left out when the line is far from the middle, or without frequencies
+  PASS  ezCon (Python) ran on the prepared folder without a fault
+  PASS  255 channels, the line in the middle one, which is the middle of the band
+  PASS  every number of the other channels is the same text as in the original
+  PASS  the header is the same but for the frequencies
+  PASS  the originals are not changed
+  PASS  a channel number in the options means the same channel
+  PASS  ezCon found the 255 channels
+  PASS  its results are there
+  PASS  a file taken out of the folder is also taken out of the prepared ones
+  PASS  off: it says so
+  PASS  off: ezCon reads the original files, 256 channels, the channel number as typed
+  PASS  other options: ranges, clipping, trimming, a channel that is no longer there; the rest stays
+  PASS  two folders with the same name, one file, other text files, something that is not there
+  PASS  all three are prepared
+  PASS  prepared files that are prepared again do not change
+  PASS  a band without the line in its middle is given to ezCon as it is, with a note
+  PASS  reference spectra keep their R, a line that was cut short stays, and so do the line ends
+  PASS  after RFI removal ezCon reads the prepared copies of the cleaned files
+  PASS  with the cleaned numbers
+  PASS  data in the working folder itself ( . ); a warning about channel numbers in ezDefaults.txt
+  PASS  settings files keep the tick; one of an earlier version leaves it as it is
+  PASS  Standard settings: on
+  PASS  kept for the next start
+  PASS  batch file: carries the script and says it
+  PASS  batch file without the tick: nothing of it
+  PASS  the batch files run: 255 channels with the tick, 256 without it or without Python
+  PASS  without Python it says that the speeds are too low
+  PASS  the channel number: 124 with the prepared files, 125 with the originals
+  PASS  RFI removal first, then the right speeds
+  PASS  the batch file prepares the same files as the program
+  PASS  ezCon in C++ reads the prepared folder: 255 channels, channel 124
+  PASS    and gives what the Python ezCon of the batch file gives
+  PASS  Run ticked programs in order: ezCon reads the prepared files
+  PASS  cancelled while preparing: ezCon does not run, the buttons can be used again
+  PASS  files that are changed in their place: an ezDefaults.txt beside them stays
+  PASS  Multiple data sets with another grid: the prepared files have the line in the middle too
+  PASS  Multiple data sets: ezCon has run on them, the extra option means the same channel
+  PASS  Multiple data sets: ezDefaults.txt goes with the files, and its channel numbers are mentioned
+  PASS  Multiple data sets with the custom grid of 254 channels: all channels stay, channel numbers too
+  PASS    ezCon has run on them
+  PASS    and a copy of such a file is the same to the byte
+  PASS  a real day: the speeds of ezGal are 1.2 km/s higher (1.20)
+  PASS  standard ezGal in C++: draws the results with 255 channels
+  PASS  standard ezGal in Python: draws the results with 255 channels
+  PASS  new ezGal in C++: draws the results with 255 channels
+  PASS  new ezGal in Python: draws the results with 255 channels
+  PASS  standard ezGal in C++: stops with a message when it gets files of 256 and 255 channels
+  PASS  standard ezGal in Python: stops with a message when it gets files of 256 and 255 channels
+  PASS  new ezGal in C++: stops with a message when it gets files of 256 and 255 channels
+  PASS  new ezGal in Python: stops with a message when it gets files of 256 and 255 channels
+GNU Radio 3.10.12 (Python 3.12.9), small blocks flowgraph - the tick "Right speeds": 54 of 54 checks passed
+  PASS  the tick is there, on from the start, and says what it does
+  PASS  256 channels of ezCol: the first one is left out, 0.16 km/s remain (1.33 before)
+  PASS  1024 channels; frequencies that fall; a file that is right already
+  PASS  no channels are left out when the line is far from the middle, or without frequencies
+  PASS  ezCon (Python) ran on the prepared folder without a fault
+  PASS  255 channels, the line in the middle one, which is the middle of the band
+  PASS  every number of the other channels is the same text as in the original
+  PASS  the header is the same but for the frequencies
+  PASS  the originals are not changed
+  PASS  a channel number in the options means the same channel
+  PASS  ezCon found the 255 channels
+  PASS  its results are there
+  PASS  a file taken out of the folder is also taken out of the prepared ones
+  PASS  off: it says so
+  PASS  off: ezCon reads the original files, 256 channels, the channel number as typed
+  PASS  other options: ranges, clipping, trimming, a channel that is no longer there; the rest stays
+  PASS  two folders with the same name, one file, other text files, something that is not there
+  PASS  all three are prepared
+  PASS  prepared files that are prepared again do not change
+  PASS  a band without the line in its middle is given to ezCon as it is, with a note
+  PASS  reference spectra keep their R, a line that was cut short stays, and so do the line ends
+  PASS  after RFI removal ezCon reads the prepared copies of the cleaned files
+  PASS  with the cleaned numbers
+  PASS  data in the working folder itself ( . ); a warning about channel numbers in ezDefaults.txt
+  PASS  settings files keep the tick; one of an earlier version leaves it as it is
+  PASS  Standard settings: on
+  PASS  kept for the next start
+  PASS  batch file: carries the script and says it
+  PASS  batch file without the tick: nothing of it
+  PASS  the batch files run: 255 channels with the tick, 256 without it or without Python
+  PASS  without Python it says that the speeds are too low
+  PASS  the channel number: 124 with the prepared files, 125 with the originals
+  PASS  RFI removal first, then the right speeds
+  PASS  the batch file prepares the same files as the program
+  PASS  ezCon in C++ reads the prepared folder: 255 channels, channel 124
+  PASS    and gives what the Python ezCon of the batch file gives
+  PASS  Run ticked programs in order: ezCon reads the prepared files
+  PASS  cancelled while preparing: ezCon does not run, the buttons can be used again
+  PASS  files that are changed in their place: an ezDefaults.txt beside them stays
+  PASS  Multiple data sets with another grid: the prepared files have the line in the middle too
+  PASS  Multiple data sets: ezCon has run on them, the extra option means the same channel
+  PASS  Multiple data sets: ezDefaults.txt goes with the files, and its channel numbers are mentioned
+  PASS  Multiple data sets with the custom grid of 254 channels: all channels stay, channel numbers too
+  PASS    ezCon has run on them
+  PASS    and a copy of such a file is the same to the byte
+  PASS  a real day: the speeds of ezGal are 1.2 km/s higher (1.20)
+  PASS  standard ezGal in C++: draws the results with 255 channels
+  PASS  standard ezGal in Python: draws the results with 255 channels
+  PASS  new ezGal in C++: draws the results with 255 channels
+  PASS  new ezGal in Python: draws the results with 255 channels
+  PASS  standard ezGal in C++: stops with a message when it gets files of 256 and 255 channels
+  PASS  standard ezGal in Python: stops with a message when it gets files of 256 and 255 channels
+  PASS  new ezGal in C++: stops with a message when it gets files of 256 and 255 channels
+  PASS  new ezGal in Python: stops with a message when it gets files of 256 and 255 channels
+Standalone engine (with the Python that the installer sets up), main flowgraph - the tick "Right speeds": 54 of 54 checks passed
+  PASS  the tick is there, on from the start, and says what it does
+  PASS  256 channels of ezCol: the first one is left out, 0.16 km/s remain (1.33 before)
+  PASS  1024 channels; frequencies that fall; a file that is right already
+  PASS  no channels are left out when the line is far from the middle, or without frequencies
+  PASS  ezCon (Python) ran on the prepared folder without a fault
+  PASS  255 channels, the line in the middle one, which is the middle of the band
+  PASS  every number of the other channels is the same text as in the original
+  PASS  the header is the same but for the frequencies
+  PASS  the originals are not changed
+  PASS  a channel number in the options means the same channel
+  PASS  ezCon found the 255 channels
+  PASS  its results are there
+  PASS  a file taken out of the folder is also taken out of the prepared ones
+  PASS  off: it says so
+  PASS  off: ezCon reads the original files, 256 channels, the channel number as typed
+  PASS  other options: ranges, clipping, trimming, a channel that is no longer there; the rest stays
+  PASS  two folders with the same name, one file, other text files, something that is not there
+  PASS  all three are prepared
+  PASS  prepared files that are prepared again do not change
+  PASS  a band without the line in its middle is given to ezCon as it is, with a note
+  PASS  reference spectra keep their R, a line that was cut short stays, and so do the line ends
+  PASS  after RFI removal ezCon reads the prepared copies of the cleaned files
+  PASS  with the cleaned numbers
+  PASS  data in the working folder itself ( . ); a warning about channel numbers in ezDefaults.txt
+  PASS  settings files keep the tick; one of an earlier version leaves it as it is
+  PASS  Standard settings: on
+  PASS  kept for the next start
+  PASS  batch file: carries the script and says it
+  PASS  batch file without the tick: nothing of it
+  PASS  the batch files run: 255 channels with the tick, 256 without it or without Python
+  PASS  without Python it says that the speeds are too low
+  PASS  the channel number: 124 with the prepared files, 125 with the originals
+  PASS  RFI removal first, then the right speeds
+  PASS  the batch file prepares the same files as the program
+  PASS  ezCon in C++ reads the prepared folder: 255 channels, channel 124
+  PASS    and gives what the Python ezCon of the batch file gives
+  PASS  Run ticked programs in order: ezCon reads the prepared files
+  PASS  cancelled while preparing: ezCon does not run, the buttons can be used again
+  PASS  files that are changed in their place: an ezDefaults.txt beside them stays
+  PASS  Multiple data sets with another grid: the prepared files have the line in the middle too
+  PASS  Multiple data sets: ezCon has run on them, the extra option means the same channel
+  PASS  Multiple data sets: ezDefaults.txt goes with the files, and its channel numbers are mentioned
+  PASS  Multiple data sets with the custom grid of 254 channels: all channels stay, channel numbers too
+  PASS    ezCon has run on them
+  PASS    and a copy of such a file is the same to the byte
+  PASS  a real day: the speeds of ezGal are 1.2 km/s higher (1.20)
+  PASS  standard ezGal in C++: draws the results with 255 channels
+  PASS  standard ezGal in Python: draws the results with 255 channels
+  PASS  new ezGal in C++: draws the results with 255 channels
+  PASS  new ezGal in Python: draws the results with 255 channels
+  PASS  standard ezGal in C++: stops with a message when it gets files of 256 and 255 channels
+  PASS  standard ezGal in Python: stops with a message when it gets files of 256 and 255 channels
+  PASS  new ezGal in C++: stops with a message when it gets files of 256 and 255 channels
+  PASS  new ezGal in Python: stops with a message when it gets files of 256 and 255 channels
+Standalone engine (with the Python that the installer sets up), small blocks flowgraph - the tick "Right speeds": 54 of 54 checks passed
+  PASS  the tick is there, on from the start, and says what it does
+  PASS  256 channels of ezCol: the first one is left out, 0.16 km/s remain (1.33 before)
+  PASS  1024 channels; frequencies that fall; a file that is right already
+  PASS  no channels are left out when the line is far from the middle, or without frequencies
+  PASS  ezCon (Python) ran on the prepared folder without a fault
+  PASS  255 channels, the line in the middle one, which is the middle of the band
+  PASS  every number of the other channels is the same text as in the original
+  PASS  the header is the same but for the frequencies
+  PASS  the originals are not changed
+  PASS  a channel number in the options means the same channel
+  PASS  ezCon found the 255 channels
+  PASS  its results are there
+  PASS  a file taken out of the folder is also taken out of the prepared ones
+  PASS  off: it says so
+  PASS  off: ezCon reads the original files, 256 channels, the channel number as typed
+  PASS  other options: ranges, clipping, trimming, a channel that is no longer there; the rest stays
+  PASS  two folders with the same name, one file, other text files, something that is not there
+  PASS  all three are prepared
+  PASS  prepared files that are prepared again do not change
+  PASS  a band without the line in its middle is given to ezCon as it is, with a note
+  PASS  reference spectra keep their R, a line that was cut short stays, and so do the line ends
+  PASS  after RFI removal ezCon reads the prepared copies of the cleaned files
+  PASS  with the cleaned numbers
+  PASS  data in the working folder itself ( . ); a warning about channel numbers in ezDefaults.txt
+  PASS  settings files keep the tick; one of an earlier version leaves it as it is
+  PASS  Standard settings: on
+  PASS  kept for the next start
+  PASS  batch file: carries the script and says it
+  PASS  batch file without the tick: nothing of it
+  PASS  the batch files run: 255 channels with the tick, 256 without it or without Python
+  PASS  without Python it says that the speeds are too low
+  PASS  the channel number: 124 with the prepared files, 125 with the originals
+  PASS  RFI removal first, then the right speeds
+  PASS  the batch file prepares the same files as the program
+  PASS  ezCon in C++ reads the prepared folder: 255 channels, channel 124
+  PASS    and gives what the Python ezCon of the batch file gives
+  PASS  Run ticked programs in order: ezCon reads the prepared files
+  PASS  cancelled while preparing: ezCon does not run, the buttons can be used again
+  PASS  files that are changed in their place: an ezDefaults.txt beside them stays
+  PASS  Multiple data sets with another grid: the prepared files have the line in the middle too
+  PASS  Multiple data sets: ezCon has run on them, the extra option means the same channel
+  PASS  Multiple data sets: ezDefaults.txt goes with the files, and its channel numbers are mentioned
+  PASS  Multiple data sets with the custom grid of 254 channels: all channels stay, channel numbers too
+  PASS    ezCon has run on them
+  PASS    and a copy of such a file is the same to the byte
+  PASS  a real day: the speeds of ezGal are 1.2 km/s higher (1.20)
+  PASS  standard ezGal in C++: draws the results with 255 channels
+  PASS  standard ezGal in Python: draws the results with 255 channels
+  PASS  new ezGal in C++: draws the results with 255 channels
+  PASS  new ezGal in Python: draws the results with 255 channels
+  PASS  standard ezGal in C++: stops with a message when it gets files of 256 and 255 channels
+  PASS  standard ezGal in Python: stops with a message when it gets files of 256 and 255 channels
+  PASS  new ezGal in C++: stops with a message when it gets files of 256 and 255 channels
+  PASS  new ezGal in Python: stops with a message when it gets files of 256 and 255 channels
+GNU Radio 3.10.12 (Python 3.12.9), main flowgraph - the two versions of ezGal: 25 of 25 checks passed
+  PASS  the list offers two versions of ezGal, the standard one is chosen  ezGal251123a (standard)
+  PASS  no other tab has such a list
+  PASS  standard: title, command and options as before  ('python ezGal.py .', 'Options from the ezGal help  (10)  —  tick an option to use it')
+  PASS  its new option is not on the tab
+  PASS  new version chosen: title, command, 11 options  ('python ezGal261226a_corrected_291226.py .', 'Options from the ezGal help  (11)  —  tick an option to use it')
+  PASS  the new option goes into the command  python ezGal261226a_corrected_291226.py . -ezGalFreqBinAdjustL 26 229 1419.445 1421.365
+  PASS  with the standard version it is left out  python ezGal.py .
+  PASS  C++: each version has its own program  ('ezGal261226aCpp291226V1-0.exe .', 'ezGal250808aCpp021226V1-0.exe .')
+  PASS  every run ended without a fault  6
+  PASS  only the new version draws ezGal511, all else has the same names  ['ezGal510velGLon.png', 'ezGal511velGLonI.png', 'ezGal516velGLonAvg.png', 'ezGal517velGLonMax.png', 'ezGal519velGLonCount.png', 'ezGal519velGLonCount.txt', 'ezGal520velGLonPolarI.png', 'ezGal521velGLonPolarD.png', 'ezGal529velGLonPolarCount.png', 'ezGal530galDecGLon.png', 'ezGal540edgesLFileOut.txt'
+  PASS  ezGal519velGLonCount.txt: the same from both versions, Python and C++
+  PASS  ezGal540edgesUFileOut.txt: the same from both versions, Python and C++
+  PASS  ezGal540edgesLFileOut.txt: the same from both versions, Python and C++
+  PASS  the hydrogen lies at the same speed in ezGal511 as in ezGal510 (Python, C++, with cut edges)  {'py_old': (0.513, None), 'py_new': (0.513, 0.513), 'cc_old': (0.513, None), 'cc_new': (0.513, 0.513), 'py_cut': (0.516, 0.516), 'cc_cut': (0.517, 0.517)}
+  PASS  cut edges: Python and C++ agree, and it is not the uncut result
+  PASS  batch file, new version, Python: it carries and names this version only  ['if not defined EZ_RUN call :find EZ_RUN "ezGal261226a_corrected_291226.py"', 'if not defined EZ_RUN call :find EZ_RUN "ezGal261226a*.py"']
+  PASS  batch file, new version, C++  ['ezGal261226a_corrected_291226.py', 'ezGal261226aCpp291226V1-0.exe']
+  PASS  batch file, standard version, C++  ['ezGal251123a.py', 'ezGal250808aCpp021226V1-0.exe']
+  PASS  the three batch files run the right version, from a folder with all of them  ['oft\\ezGal261226a_corrected_291226.py', '2\\soft\\ezGal261226aCpp291226V1-0.exe', '2\\soft\\ezGal250808aCpp021226V1-0.exe']
+  PASS  settings files keep the choice; one of V8.7 or before means the standard version  (1, 0)
+  PASS  command lines choose the version by the name or by the new option  (1, 0, (1, 'ezGal261226aCpp291226V1-0.exe . -ezGalFreqBinAdjustL 10 245 1419.4 1421.4'))
+  PASS  Standard settings: back to the standard version
+  PASS  the choice is kept for the next start  python ezGal261226a_corrected_291226.py . -ezGalFreqBinAdjustL 10 245 1419.4 1421.4
+  PASS  Multiple data sets runs the chosen version
+  PASS  the ezRA results tab explains plot ezGal511  ezGal 511: hydrogen velocity against Galactic longitude, with the longitudes that have no data filled in between their neighbours (plot 510 shows which are measured).
+GNU Radio 3.10.12 (Python 3.12.9), small blocks flowgraph - the two versions of ezGal: 25 of 25 checks passed
+  PASS  the list offers two versions of ezGal, the standard one is chosen  ezGal251123a (standard)
+  PASS  no other tab has such a list
+  PASS  standard: title, command and options as before  ('python ezGal.py .', 'Options from the ezGal help  (10)  —  tick an option to use it')
+  PASS  its new option is not on the tab
+  PASS  new version chosen: title, command, 11 options  ('python ezGal261226a_corrected_291226.py .', 'Options from the ezGal help  (11)  —  tick an option to use it')
+  PASS  the new option goes into the command  python ezGal261226a_corrected_291226.py . -ezGalFreqBinAdjustL 26 229 1419.445 1421.365
+  PASS  with the standard version it is left out  python ezGal.py .
+  PASS  C++: each version has its own program  ('ezGal261226aCpp291226V1-0.exe .', 'ezGal250808aCpp021226V1-0.exe .')
+  PASS  every run ended without a fault  6
+  PASS  only the new version draws ezGal511, all else has the same names  ['ezGal510velGLon.png', 'ezGal511velGLonI.png', 'ezGal516velGLonAvg.png', 'ezGal517velGLonMax.png', 'ezGal519velGLonCount.png', 'ezGal519velGLonCount.txt', 'ezGal520velGLonPolarI.png', 'ezGal521velGLonPolarD.png', 'ezGal529velGLonPolarCount.png', 'ezGal530galDecGLon.png', 'ezGal540edgesLFileOut.txt'
+  PASS  ezGal519velGLonCount.txt: the same from both versions, Python and C++
+  PASS  ezGal540edgesUFileOut.txt: the same from both versions, Python and C++
+  PASS  ezGal540edgesLFileOut.txt: the same from both versions, Python and C++
+  PASS  the hydrogen lies at the same speed in ezGal511 as in ezGal510 (Python, C++, with cut edges)  {'py_old': (0.513, None), 'py_new': (0.513, 0.513), 'cc_old': (0.513, None), 'cc_new': (0.513, 0.513), 'py_cut': (0.516, 0.516), 'cc_cut': (0.517, 0.517)}
+  PASS  cut edges: Python and C++ agree, and it is not the uncut result
+  PASS  batch file, new version, Python: it carries and names this version only  ['if not defined EZ_RUN call :find EZ_RUN "ezGal261226a_corrected_291226.py"', 'if not defined EZ_RUN call :find EZ_RUN "ezGal261226a*.py"']
+  PASS  batch file, new version, C++  ['ezGal261226a_corrected_291226.py', 'ezGal261226aCpp291226V1-0.exe']
+  PASS  batch file, standard version, C++  ['ezGal251123a.py', 'ezGal250808aCpp021226V1-0.exe']
+  PASS  the three batch files run the right version, from a folder with all of them  ['oft\\ezGal261226a_corrected_291226.py', '4\\soft\\ezGal261226aCpp291226V1-0.exe', '4\\soft\\ezGal250808aCpp021226V1-0.exe']
+  PASS  settings files keep the choice; one of V8.7 or before means the standard version  (1, 0)
+  PASS  command lines choose the version by the name or by the new option  (1, 0, (1, 'ezGal261226aCpp291226V1-0.exe . -ezGalFreqBinAdjustL 10 245 1419.4 1421.4'))
+  PASS  Standard settings: back to the standard version
+  PASS  the choice is kept for the next start  python ezGal261226a_corrected_291226.py . -ezGalFreqBinAdjustL 10 245 1419.4 1421.4
+  PASS  Multiple data sets runs the chosen version
+  PASS  the ezRA results tab explains plot ezGal511  ezGal 511: hydrogen velocity against Galactic longitude, with the longitudes that have no data filled in between their neighbours (plot 510 shows which are measured).
+Standalone engine (with the Python that the installer sets up), main flowgraph - the two versions of ezGal: 25 of 25 checks passed
+  PASS  the list offers two versions of ezGal, the standard one is chosen  ezGal251123a (standard)
+  PASS  no other tab has such a list
+  PASS  standard: title, command and options as before  ('python ezGal.py .', 'Options from the ezGal help  (10)  —  tick an option to use it')
+  PASS  its new option is not on the tab
+  PASS  new version chosen: title, command, 11 options  ('python ezGal261226a_corrected_291226.py .', 'Options from the ezGal help  (11)  —  tick an option to use it')
+  PASS  the new option goes into the command  python ezGal261226a_corrected_291226.py . -ezGalFreqBinAdjustL 26 229 1419.445 1421.365
+  PASS  with the standard version it is left out  python ezGal.py .
+  PASS  C++: each version has its own program  ('ezGal261226aCpp291226V1-0.exe .', 'ezGal250808aCpp021226V1-0.exe .')
+  PASS  every run ended without a fault  6
+  PASS  only the new version draws ezGal511, all else has the same names  ['ezGal510velGLon.png', 'ezGal511velGLonI.png', 'ezGal516velGLonAvg.png', 'ezGal517velGLonMax.png', 'ezGal519velGLonCount.png', 'ezGal519velGLonCount.txt', 'ezGal520velGLonPolarI.png', 'ezGal521velGLonPolarD.png', 'ezGal529velGLonPolarCount.png', 'ezGal530galDecGLon.png', 'ezGal540edgesLFileOut.txt'
+  PASS  ezGal519velGLonCount.txt: the same from both versions, Python and C++
+  PASS  ezGal540edgesUFileOut.txt: the same from both versions, Python and C++
+  PASS  ezGal540edgesLFileOut.txt: the same from both versions, Python and C++
+  PASS  the hydrogen lies at the same speed in ezGal511 as in ezGal510 (Python, C++, with cut edges)  {'py_old': (0.513, None), 'py_new': (0.513, 0.513), 'cc_old': (0.513, None), 'cc_new': (0.513, 0.513), 'py_cut': (0.516, 0.516), 'cc_cut': (0.517, 0.517)}
+  PASS  cut edges: Python and C++ agree, and it is not the uncut result
+  PASS  batch file, new version, Python: it carries and names this version only  ['if not defined EZ_RUN call :find EZ_RUN "ezGal261226a_corrected_291226.py"', 'if not defined EZ_RUN call :find EZ_RUN "ezGal261226a*.py"']
+  PASS  batch file, new version, C++  ['ezGal261226a_corrected_291226.py', 'ezGal261226aCpp291226V1-0.exe']
+  PASS  batch file, standard version, C++  ['ezGal251123a.py', 'ezGal250808aCpp021226V1-0.exe']
+  PASS  the three batch files run the right version, from a folder with all of them  ['oft\\ezGal261226a_corrected_291226.py', 'y\\soft\\ezGal261226aCpp291226V1-0.exe', 'y\\soft\\ezGal250808aCpp021226V1-0.exe']
+  PASS  settings files keep the choice; one of V8.7 or before means the standard version  (1, 0)
+  PASS  command lines choose the version by the name or by the new option  (1, 0, (1, 'ezGal261226aCpp291226V1-0.exe . -ezGalFreqBinAdjustL 10 245 1419.4 1421.4'))
+  PASS  Standard settings: back to the standard version
+  PASS  the choice is kept for the next start  python ezGal261226a_corrected_291226.py . -ezGalFreqBinAdjustL 10 245 1419.4 1421.4
+  PASS  Multiple data sets runs the chosen version
+  PASS  the ezRA results tab explains plot ezGal511  ezGal 511: hydrogen velocity against Galactic longitude, with the longitudes that have no data filled in between their neighbours (plot 510 shows which are measured).
+Standalone engine (with the Python that the installer sets up), small blocks flowgraph - the two versions of ezGal: 25 of 25 checks passed
+  PASS  the list offers two versions of ezGal, the standard one is chosen  ezGal251123a (standard)
+  PASS  no other tab has such a list
+  PASS  standard: title, command and options as before  ('python ezGal.py .', 'Options from the ezGal help  (10)  —  tick an option to use it')
+  PASS  its new option is not on the tab
+  PASS  new version chosen: title, command, 11 options  ('python ezGal261226a_corrected_291226.py .', 'Options from the ezGal help  (11)  —  tick an option to use it')
+  PASS  the new option goes into the command  python ezGal261226a_corrected_291226.py . -ezGalFreqBinAdjustL 26 229 1419.445 1421.365
+  PASS  with the standard version it is left out  python ezGal.py .
+  PASS  C++: each version has its own program  ('ezGal261226aCpp291226V1-0.exe .', 'ezGal250808aCpp021226V1-0.exe .')
+  PASS  every run ended without a fault  6
+  PASS  only the new version draws ezGal511, all else has the same names  ['ezGal510velGLon.png', 'ezGal511velGLonI.png', 'ezGal516velGLonAvg.png', 'ezGal517velGLonMax.png', 'ezGal519velGLonCount.png', 'ezGal519velGLonCount.txt', 'ezGal520velGLonPolarI.png', 'ezGal521velGLonPolarD.png', 'ezGal529velGLonPolarCount.png', 'ezGal530galDecGLon.png', 'ezGal540edgesLFileOut.txt'
+  PASS  ezGal519velGLonCount.txt: the same from both versions, Python and C++
+  PASS  ezGal540edgesUFileOut.txt: the same from both versions, Python and C++
+  PASS  ezGal540edgesLFileOut.txt: the same from both versions, Python and C++
+  PASS  the hydrogen lies at the same speed in ezGal511 as in ezGal510 (Python, C++, with cut edges)  {'py_old': (0.513, None), 'py_new': (0.513, 0.513), 'cc_old': (0.513, None), 'cc_new': (0.513, 0.513), 'py_cut': (0.516, 0.516), 'cc_cut': (0.517, 0.517)}
+  PASS  cut edges: Python and C++ agree, and it is not the uncut result
+  PASS  batch file, new version, Python: it carries and names this version only  ['if not defined EZ_RUN call :find EZ_RUN "ezGal261226a_corrected_291226.py"', 'if not defined EZ_RUN call :find EZ_RUN "ezGal261226a*.py"']
+  PASS  batch file, new version, C++  ['ezGal261226a_corrected_291226.py', 'ezGal261226aCpp291226V1-0.exe']
+  PASS  batch file, standard version, C++  ['ezGal251123a.py', 'ezGal250808aCpp021226V1-0.exe']
+  PASS  the three batch files run the right version, from a folder with all of them  ['oft\\ezGal261226a_corrected_291226.py', 'u\\soft\\ezGal261226aCpp291226V1-0.exe', 'u\\soft\\ezGal250808aCpp021226V1-0.exe']
+  PASS  settings files keep the choice; one of V8.7 or before means the standard version  (1, 0)
+  PASS  command lines choose the version by the name or by the new option  (1, 0, (1, 'ezGal261226aCpp291226V1-0.exe . -ezGalFreqBinAdjustL 10 245 1419.4 1421.4'))
+  PASS  Standard settings: back to the standard version
+  PASS  the choice is kept for the next start  python ezGal261226a_corrected_291226.py . -ezGalFreqBinAdjustL 10 245 1419.4 1421.4
+  PASS  Multiple data sets runs the chosen version
+  PASS  the ezRA results tab explains plot ezGal511  ezGal 511: hydrogen velocity against Galactic longitude, with the longitudes that have no data filled in between their neighbours (plot 510 shows which are measured).
+GNU Radio 3.10.12 (Python 3.12.9), main flowgraph - the example and the button: 9 of 9 checks passed
+  PASS  the example loads: 152 files, the note in its folder is not taken for data  152 .txt files, 1024 channels
+  PASS  Check data... finds no warning and five steady spikes  0
+  PASS  second patch of hydrogen near 1420.17 MHz, moving away  1420.166 MHz, +51 km/s, 0.93 dB there; 0.93 dB at 1420.17 and 0.21 dB at 1420.83 MHz
+  PASS    the same test does fail with the reversed example of V8.2  1420.838 MHz, -91 km/s, 0.92 dB there; 0.20 dB at 1420.17 and 0.92 dB at 1420.83 MHz
+  PASS    every level is there, in the opposite order; times and frequencies as before  (152, 1024)
+  PASS  one film button in the window, visible, and none on a tab  ['Make a film…']
+  PASS  at the top right, between Feedback... and Manuals  (['Feedback...', 'Make a film…', 'Manuals'], [(1290, 30, 91, 25, 91), (1387, 30, 104, 25, 104), (1497, 30, 75, 25, 75)], 1600)
+  PASS  the same in a window 1024 pixels wide, without scrolling  ([(714, 30, 91, 25, 91), (811, 30, 104, 25, 104), (921, 30, 75, 25, 75)], 1024, [0])
+  PASS  a click on it opens the window of the film maker  ('Make a film - 1420MHz Drift Scan Studio', ['Tour of the program', 'Results from the data that is loaded', 'Both: the tour, then the results', 'Captions in the picture', 'Quiet background music', 'Choose…'])
+GNU Radio 3.10.12 (Python 3.12.9), small blocks flowgraph - the example and the button: 9 of 9 checks passed
+  PASS  the example loads: 152 files, the note in its folder is not taken for data  152 .txt files, 1024 channels
+  PASS  Check data... finds no warning and five steady spikes  0
+  PASS  second patch of hydrogen near 1420.17 MHz, moving away  1420.166 MHz, +51 km/s, 0.93 dB there; 0.93 dB at 1420.17 and 0.21 dB at 1420.83 MHz
+  PASS    the same test does fail with the reversed example of V8.2  1420.838 MHz, -91 km/s, 0.92 dB there; 0.20 dB at 1420.17 and 0.92 dB at 1420.83 MHz
+  PASS    every level is there, in the opposite order; times and frequencies as before  (152, 1024)
+  PASS  one film button in the window, visible, and none on a tab  ['Make a film…']
+  PASS  at the top right, between Feedback... and Manuals  (['Feedback...', 'Make a film…', 'Manuals'], [(1290, 30, 91, 25, 91), (1387, 30, 104, 25, 104), (1497, 30, 75, 25, 75)], 1600)
+  PASS  the same in a window 1024 pixels wide, without scrolling  ([(714, 30, 91, 25, 91), (811, 30, 104, 25, 104), (921, 30, 75, 25, 75)], 1024, [0])
+  PASS  a click on it opens the window of the film maker  ('Make a film - 1420MHz Drift Scan Studio', ['Tour of the program', 'Results from the data that is loaded', 'Both: the tour, then the results', 'Captions in the picture', 'Quiet background music', 'Choose…'])
+Standalone engine (with the Python that the installer sets up), main flowgraph - the example and the button: 9 of 9 checks passed
+  PASS  the example loads: 152 files, the note in its folder is not taken for data  152 .txt files, 1024 channels
+  PASS  Check data... finds no warning and five steady spikes  0
+  PASS  second patch of hydrogen near 1420.17 MHz, moving away  1420.166 MHz, +51 km/s, 0.93 dB there; 0.93 dB at 1420.17 and 0.21 dB at 1420.83 MHz
+  PASS    the same test does fail with the reversed example of V8.2  1420.838 MHz, -91 km/s, 0.92 dB there; 0.20 dB at 1420.17 and 0.92 dB at 1420.83 MHz
+  PASS    every level is there, in the opposite order; times and frequencies as before  (152, 1024)
+  PASS  one film button in the window, visible, and none on a tab  ['Make a film…']
+  PASS  at the top right, between Feedback... and Manuals  (['Feedback...', 'Make a film…', 'Manuals'], [(1290, 30, 91, 25, 91), (1387, 30, 104, 25, 104), (1497, 30, 75, 25, 75)], 1600)
+  PASS  the same in a window 1024 pixels wide, without scrolling  ([(714, 30, 91, 25, 91), (811, 30, 104, 25, 104), (921, 30, 75, 25, 75)], 1024, [0])
+  PASS  a click on it opens the window of the film maker  ('Make a film - 1420MHz Drift Scan Studio', ['Tour of the program', 'Results from the data that is loaded', 'Both: the tour, then the results', 'Captions in the picture', 'Quiet background music', 'Choose…'])
+Standalone engine (with the Python that the installer sets up), small blocks flowgraph - the example and the button: 9 of 9 checks passed
+  PASS  the example loads: 152 files, the note in its folder is not taken for data  152 .txt files, 1024 channels
+  PASS  Check data... finds no warning and five steady spikes  0
+  PASS  second patch of hydrogen near 1420.17 MHz, moving away  1420.166 MHz, +51 km/s, 0.93 dB there; 0.93 dB at 1420.17 and 0.21 dB at 1420.83 MHz
+  PASS    the same test does fail with the reversed example of V8.2  1420.838 MHz, -91 km/s, 0.92 dB there; 0.20 dB at 1420.17 and 0.92 dB at 1420.83 MHz
+  PASS    every level is there, in the opposite order; times and frequencies as before  (152, 1024)
+  PASS  one film button in the window, visible, and none on a tab  ['Make a film…']
+  PASS  at the top right, between Feedback... and Manuals  (['Feedback...', 'Make a film…', 'Manuals'], [(1290, 30, 91, 25, 91), (1387, 30, 104, 25, 104), (1497, 30, 75, 25, 75)], 1600)
+  PASS  the same in a window 1024 pixels wide, without scrolling  ([(714, 30, 91, 25, 91), (811, 30, 104, 25, 104), (921, 30, 75, 25, 75)], 1024, [0])
+  PASS  a click on it opens the window of the film maker  ('Make a film - 1420MHz Drift Scan Studio', ['Tour of the program', 'Results from the data that is loaded', 'Both: the tour, then the results', 'Captions in the picture', 'Quiet background music', 'Choose…'])
+GNU Radio 3.10.12 (Python 3.12.9), main flowgraph - usual checks: 24 of 24 checks passed
+  PASS  window title  1420MHz Drift Scan Studio V8.9 BETA
+  PASS  all 14 tabs there, ezRA results among them  14
+  PASS  Rotation curve: Run
+  PASS    curve drawn and points listed  39 points, gLon 44-85 deg, R 5.54-7.94 kpc, V 172-305 km/s
+  PASS  Calibration: Calculate
+  PASS    receiver noise temperature is the 100 K put in    median receiver noise temperature (two-load Tsys) = 100 K (10-90%: 100 - 100 K)
+  PASS  Report (html) holds the calibration and the rotation curve  []
+  PASS  Report (docx) holds the calibration and the rotation curve  []
+  PASS  Report (pptx) holds the calibration and the rotation curve  []
+  PASS  no box takes the mouse wheel before it has been clicked  393 boxes on 14 tabs
+  PASS  Open it now? was passed on for all three reports  3
+  PASS  every tab opens
+  PASS  ezRA credited by its link, no person named for it  261102
+  PASS  the program goes by its own name  []
+  PASS  contact address
+  PASS  one maths thread  'libcblas.dll, liblapack.dll'
+  PASS  200 small curve fits take less than 2 s  0.024 s
+  PASS  C++ ezCol V1-2 is the collector used  ezCol251226aCpp241226V1-2
+  PASS  Plotly 3D: message without files, none with files  ('No .csv files in the', 1, '')
+  PASS  Plotly 3D and Graph3D list each file once, by its name  (['ezGLonAll580.csv   (ezPlotly default)'], ['ezGLonAll580.csv', 'ezGLonAll580.csv'])
+  PASS  Manuals window lists the manuals of V8.9  ['1420MHz_Drift_Scan_Studio_V8.9_Manual_311226.docx', '1420MHz_Drift_Scan_Studio_Standalone_V8.9_Manual_311226.docx', 'Graph3D_Plotter_Manual_v1.4_071226.docx', '1420MHz_Drift_Scan_3D_Viewer_GRC_Manual_V1.4_031226.docx', 'ezCon260906aCpp241226V1.4_Manual.docx']
+  PASS    every manual opens, no person named for ezRA, no earlier address  []
+  PASS  ezCon C++: right clock with reference samples  ('ezCon260906aCpp241226V1.4.exe', 20, ['2026-01-01 10:39'])
+  PASS  ezCon Python: right clock with reference samples  read in the program text; seaborn or astropy is not installed here
+GNU Radio 3.10.12 (Python 3.12.9), small blocks flowgraph - usual checks: 24 of 24 checks passed
+  PASS  window title  1420MHz Drift Scan Studio V8.9 BETA
+  PASS  all 14 tabs there, ezRA results among them  14
+  PASS  Rotation curve: Run
+  PASS    curve drawn and points listed  39 points, gLon 44-85 deg, R 5.54-7.94 kpc, V 172-305 km/s
+  PASS  Calibration: Calculate
+  PASS    receiver noise temperature is the 100 K put in    median receiver noise temperature (two-load Tsys) = 100 K (10-90%: 100 - 100 K)
+  PASS  Report (html) holds the calibration and the rotation curve  []
+  PASS  Report (docx) holds the calibration and the rotation curve  []
+  PASS  Report (pptx) holds the calibration and the rotation curve  []
+  PASS  no box takes the mouse wheel before it has been clicked  393 boxes on 14 tabs
+  PASS  Open it now? was passed on for all three reports  3
+  PASS  every tab opens
+  PASS  ezRA credited by its link, no person named for it  257743
+  PASS  the program goes by its own name  []
+  PASS  contact address
+  PASS  one maths thread  'libcblas.dll, liblapack.dll'
+  PASS  200 small curve fits take less than 2 s  0.019 s
+  PASS  C++ ezCol V1-2 is the collector used  ezCol251226aCpp241226V1-2
+  PASS  Plotly 3D: message without files, none with files  ('No .csv files in the', 1, '')
+  PASS  Plotly 3D and Graph3D list each file once, by its name  (['ezGLonAll580.csv   (ezPlotly default)'], ['ezGLonAll580.csv', 'ezGLonAll580.csv'])
+  PASS  Manuals window lists the manuals of V8.9  ['1420MHz_Drift_Scan_Studio_V8.9_small_blocks_Manual_311226.docx', '1420MHz_Drift_Scan_Studio_Standalone_V8.9_Manual_311226.docx', '1420MHz_Drift_Scan_Studio_V8.9_small_blocks_Block_Guide_311226.docx', 'Graph3D_Plotter_Manual_v1.4_071226.docx', '1420MHz_Drift_Scan_3D_Viewer_GRC_Manual_V1.4_031226.docx', 'ezCon260906aCpp241226V1.4_Manual.docx']
+  PASS    every manual opens, no person named for ezRA, no earlier address  []
+  PASS  ezCon C++: right clock with reference samples  ('ezCon260906aCpp241226V1.4.exe', 20, ['2026-01-01 10:39'])
+  PASS  ezCon Python: right clock with reference samples  read in the program text; seaborn or astropy is not installed here
+Standalone engine (with the Python that the installer sets up), main flowgraph - usual checks: 24 of 24 checks passed
+  PASS  window title  1420MHz Drift Scan Studio V8.9 BETA
+  PASS  all 14 tabs there, ezRA results among them  14
+  PASS  Rotation curve: Run
+  PASS    curve drawn and points listed  39 points, gLon 44-85 deg, R 5.54-7.94 kpc, V 172-305 km/s
+  PASS  Calibration: Calculate
+  PASS    receiver noise temperature is the 100 K put in    median receiver noise temperature (two-load Tsys) = 100 K (10-90%: 100 - 100 K)
+  PASS  Report (html) holds the calibration and the rotation curve  []
+  PASS  Report (docx) holds the calibration and the rotation curve  []
+  PASS  Report (pptx) holds the calibration and the rotation curve  []
+  PASS  no box takes the mouse wheel before it has been clicked  387 boxes on 14 tabs
+  PASS  Open it now? was passed on for all three reports  3
+  PASS  every tab opens
+  PASS  ezRA credited by its link, no person named for it  259979
+  PASS  the program goes by its own name  []
+  PASS  contact address
+  PASS  one maths thread  'mkl_rt.3.dll'
+  PASS  200 small curve fits take less than 2 s  0.025 s
+  PASS  C++ ezCol V1-2 is the collector used  ezCol251226aCpp241226V1-2
+  PASS  Plotly 3D: message without files, none with files  ('No .csv files in the', 1, '')
+  PASS  Plotly 3D and Graph3D list each file once, by its name  (['ezGLonAll580.csv   (ezPlotly default)'], ['ezGLonAll580.csv', 'ezGLonAll580.csv'])
+  PASS  Manuals window lists the manuals of V8.9  ['1420MHz_Drift_Scan_Studio_V8.9_Manual_311226.docx', '1420MHz_Drift_Scan_Studio_Standalone_V8.9_Manual_311226.docx', '1420MHz_Drift_Scan_Studio_V8.9_small_blocks_Block_Guide_311226.docx', 'Graph3D_Plotter_Manual_v1.4_071226.docx', '1420MHz_Drift_Scan_3D_Viewer_GRC_Manual_V1.4_031226.docx', 'ezCon260906aCpp241226V1.4_Manual.docx']
+  PASS    every manual opens, no person named for ezRA, no earlier address  []
+  PASS  ezCon C++: right clock with reference samples  ('ezCon260906aCpp241226V1.4.exe', 20, ['2026-01-01 10:39'])
+  PASS  ezCon Python: right clock with reference samples  ('ezCon.py', 20, ['2026-01-01 10:39'])
+Standalone engine (with the Python that the installer sets up), small blocks flowgraph - usual checks: 24 of 24 checks passed
+  PASS  window title  1420MHz Drift Scan Studio V8.9 BETA
+  PASS  all 14 tabs there, ezRA results among them  14
+  PASS  Rotation curve: Run
+  PASS    curve drawn and points listed  39 points, gLon 44-85 deg, R 5.54-7.94 kpc, V 172-305 km/s
+  PASS  Calibration: Calculate
+  PASS    receiver noise temperature is the 100 K put in    median receiver noise temperature (two-load Tsys) = 100 K (10-90%: 100 - 100 K)
+  PASS  Report (html) holds the calibration and the rotation curve  []
+  PASS  Report (docx) holds the calibration and the rotation curve  []
+  PASS  Report (pptx) holds the calibration and the rotation curve  []
+  PASS  no box takes the mouse wheel before it has been clicked  387 boxes on 14 tabs
+  PASS  Open it now? was passed on for all three reports  3
+  PASS  every tab opens
+  PASS  ezRA credited by its link, no person named for it  257145
+  PASS  the program goes by its own name  []
+  PASS  contact address
+  PASS  one maths thread  'mkl_rt.3.dll'
+  PASS  200 small curve fits take less than 2 s  0.022 s
+  PASS  C++ ezCol V1-2 is the collector used  ezCol251226aCpp241226V1-2
+  PASS  Plotly 3D: message without files, none with files  ('No .csv files in the', 1, '')
+  PASS  Plotly 3D and Graph3D list each file once, by its name  (['ezGLonAll580.csv   (ezPlotly default)'], ['ezGLonAll580.csv', 'ezGLonAll580.csv'])
+  PASS  Manuals window lists the manuals of V8.9  ['1420MHz_Drift_Scan_Studio_V8.9_small_blocks_Manual_311226.docx', '1420MHz_Drift_Scan_Studio_Standalone_V8.9_Manual_311226.docx', '1420MHz_Drift_Scan_Studio_V8.9_small_blocks_Block_Guide_311226.docx', 'Graph3D_Plotter_Manual_v1.4_071226.docx', '1420MHz_Drift_Scan_3D_Viewer_GRC_Manual_V1.4_031226.docx', 'ezCon260906aCpp241226V1.4_Manual.docx']
+  PASS    every manual opens, no person named for ezRA, no earlier address  []
+  PASS  ezCon C++: right clock with reference samples  ('ezCon260906aCpp241226V1.4.exe', 20, ['2026-01-01 10:39'])
+  PASS  ezCon Python: right clock with reference samples  ('ezCon.py', 20, ['2026-01-01 10:39'])
+Check for other programs (Standalone version, Windows): 11 of 11 checks passed
+  PASS  control, without a degree sign: Galaxy Studio and Drift Scan Studio are found  {'galaxy_studio.py': '1420MHz Galaxy Studio', 'ezra_gui.py': 'another 1420MHz Drift Scan Studio'}
+  PASS  a program with a degree sign in its command line runs: Galaxy Studio and Drift Scan Studio are still found  {'galaxy_studio.py': '1420MHz Galaxy Studio', 'ezra_gui.py': 'another 1420MHz Drift Scan Studio'}
+  PASS  no UnicodeDecodeError
+  PASS  a Python program without a receiver is not listed
+  PASS  the stand-ins run
+  PASS  without PowerShell (tasklist): the receiver program rtl_tcp is found  rtl_tcp server
+  PASS  a running program with a degree sign in its name counts as running  True
+  PASS  Linux / macOS (ps, imitated): a byte that is not UTF-8 does not stop the list  [(77, 1, 'python3', 'python3 galaxy_studio.py'), (78, 1, 'python3', 'python3 x.py 20 �C')]
+  PASS  closing it (the stand-in of this test) works  []
+  PASS  Close_Other_SDR_Programs.bat lists both and, without an answer, leaves them running  1420MHz Galaxy Studio        python.exe
+  PASS  every list and every answer is read this way  5 of 5
+GNU Radio 3.10.12 (Python 3.12.9), main flowgraph, new user - the position that the tabs open with: 11 of 11 checks passed
+  PASS  new: the Sky map opens at Greenwich, UK  ('Greenwich, UK', 51.48, 0.0)
+  PASS    the map is drawn for it  ('Greenwich, UK', 51.48, 0.0)
+  PASS    Stellarium would be sent that place  [(51.48, 0.0, 'Greenwich, UK')]
+  PASS    the ezCol capture tab opens at Greenwich  (51.48, 0.0, 46)
+  PASS    that site is what is saved
+  PASS    the help tells people to type in their own position
+  PASS    the ezCol capture tab asks for your position
+  PASS    every other box for a latitude and longitude opens at Greenwich  [('IfAvgEzColPage', 51.48, 0.0), ('GalaxyPage', 51.48, 0.0)]
+  PASS    the copy button takes over the position of the ezCol capture tab  ('My own site', 40.0, -100.0)
+  PASS    only the example position is called Greenwich  ('my observatory', 51.48, -100.0)
+  PASS    a position typed in is saved for next time
+Standalone engine (with the Python that the installer sets up), main flowgraph, new user - the position that the tabs open with: 11 of 11 checks passed
+  PASS  new: the Sky map opens at Greenwich, UK  ('Greenwich, UK', 51.48, 0.0)
+  PASS    the map is drawn for it  ('Greenwich, UK', 51.48, 0.0)
+  PASS    Stellarium would be sent that place  [(51.48, 0.0, 'Greenwich, UK')]
+  PASS    the ezCol capture tab opens at Greenwich  (51.48, 0.0, 46)
+  PASS    that site is what is saved
+  PASS    the help tells people to type in their own position
+  PASS    the ezCol capture tab asks for your position
+  PASS    every other box for a latitude and longitude opens at Greenwich  [('IfAvgEzColPage', 51.48, 0.0), ('GalaxyPage', 51.48, 0.0)]
+  PASS    the copy button takes over the position of the ezCol capture tab  ('My own site', 40.0, -100.0)
+  PASS    only the example position is called Greenwich  ('my observatory', 51.48, -100.0)
+  PASS    a position typed in is saved for next time
+Films: the tour, and the results of the example - GNU Radio, main flowgraph: 0 faults
+  tour film: 23 scenes, 11 minutes
+  results film: 15 scenes, 7.1 minutes
+Films: the tour, and the results of the example - Standalone engine, main flowgraph: 0 faults
+  tour film: 23 scenes, 11 minutes
+  results film: 15 scenes, 7.1 minutes

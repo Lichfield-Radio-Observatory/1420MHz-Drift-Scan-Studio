@@ -1,0 +1,17 @@
+ezGal261226aCpp291226V1-0 - C++ port of the ezRA program ezGal261226a.py (https://github.com/tedcline/ezRA), with one correction
+Port by Andrew Thornett - GPL-3.0-or-later - contact@astronomy.me.uk
+
+One line of ezGal261226a.py is corrected (29 December 2026): plot ezGal511velGLonI placed the frequency channels 1 km/s apart, which is right only for files of about 512 channels. It now takes the velocity of each channel, as ezGal510velGLon does. With 256 channels the hydrogen at 0 km/s was drawn near -120 km/s.
+
+How the programs in this download were built (zig 0.17 from the Python package ziglang, on Windows; in the folder ezGal):
+  Windows   python -m ziglang c++ --target=x86_64-windows-msvc -std=c++17 -O2 -ffreestanding -fno-exceptions -fno-rtti
+              -fno-threadsafe-statics -fno-sanitize=all -fno-stack-protector -w -DAPP_TAG="\"ezGal261226aCpp291226V1-0\"" -c ezGal.cpp -o c.obj
+            python -m ziglang dlltool -m i386:x86-64 -d ucrt.def -l ucrt.lib        (ucrt.def, k32.def: the names that c.obj needs
+            python -m ziglang dlltool -m i386:x86-64 -d k32.def -l k32.lib           from ucrtbase.dll and kernel32.dll, as in build.sh)
+            python -m ziglang lld-link /out:ezGal261226aCpp291226V1-0.exe /entry:mainCRTStartup /subsystem:console /nodefaultlib
+              /stack:8388608,1048576 /opt:ref c.obj ucrt.lib k32.lib
+  Linux     python -m ziglang c++ --target=x86_64-linux-musl -std=c++17 -O3 -fno-exceptions -fno-rtti -fno-sanitize=all -w -static -s
+              -DAPP_TAG="\"ezGal261226aCpp291226V1-0\"" -o ezGal261226aCpp291226V1-0 ezGal.cpp -lpthread
+
+build.sh builds the same programs with g++ and LLVM on Linux.
+Free software, no warranty, no liability; use it at your own risk.
